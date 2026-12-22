@@ -1,1 +1,1 @@
-Logo mới, trang Giới thiệu nhà phát triển, kiểm tra chữ ký bản cập nhật chặt hơn.
+Bản phát hành đầu tiên: 5 giao diện để chọn, có hướng dẫn từng bước, tự cập nhật.
