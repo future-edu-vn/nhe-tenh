@@ -94,7 +94,7 @@ for i, go in enumerate(GO):
     print("  Tối ưu:", expect(V["stepwise"], V["rescan"])[:8])
     tap(V["rescan"]); expect(V["done"]); tap(V["done"])
     tap(V["stepwise"] + " ("); expect(V["open_set"]); tap(V["stop"])
-    back(); expect("Nhẹ Tênh")
+    back(); expect(V["settings"])
     tap(V["settings"]); expect(V["usage_find"]); tap(part(V["mode_now"])); expect(V["pick_mode"])
     back(); tap(V["about"]); print("  Giới thiệu:", expect(V["dev"])[:6])
     print("  Các nút: đạt")
