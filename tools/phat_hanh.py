@@ -7,22 +7,22 @@ key = lambda v: tuple(int(x) for x in v.split("."))
 run = lambda *a: subprocess.run(a, check=True)
 done = []
 
-for name, art in (("mobile", "ra/mobile/NheTenh.apk"), ("pc", "ra/pc/NheTenhPC.zip")):
+for name, art in (("mobile", "ra/NheTenh.apk"), ("pc", "ra/NheTenhPC.zip")):
     ver = pathlib.Path(name, "VERSION").read_text().strip()
     if key(ver) <= key(info[name]["version"]):
         continue
-    if name == "mobile" and os.environ.get("CO_KHOA") != "true":
-        print("::warning::Chưa có khóa ký NT_KEYSTORE_B64, bỏ qua phát hành bản Mobile")
-        continue
     f = pathlib.Path(art)
     notes = pathlib.Path(name, "GHI-CHU.txt").read_text(encoding="utf-8").strip()
+    sha = hashlib.sha256(f.read_bytes()).hexdigest()
     tag = f"{name}-v{ver}"
-    run("gh", "release", "create", tag, str(f), "--title", f"Nhẹ Tênh {'PC' if name == 'pc' else 'Mobile'} {ver}", "--notes", notes, "--target", os.environ["GITHUB_SHA"])
+    run("gh", "release", "create", tag, str(f), "--title", f"Nhẹ Tênh {'PC' if name == 'pc' else 'Mobile'} {ver}", "--notes", f"{notes}\n\nSHA-256 `{f.name}`: `{sha}`", "--target", os.environ["GITHUB_SHA"])
     info[name].update(version=ver, url=f"https://github.com/{REPO}/releases/download/{tag}/{f.name}",
-                      sha256=hashlib.sha256(f.read_bytes()).hexdigest(), notes=notes)
+                      sha256=sha, notes=notes)
     if name == "mobile":
         a, b, c = key(ver)
         info[name]["code"] = a * 10000 + b * 100 + c
+    if name == "pc":
+        info[name]["sig"] = pathlib.Path("ra/NheTenhPC.zip.sig").read_text().strip()
     done.append(tag)
 
 if not done:

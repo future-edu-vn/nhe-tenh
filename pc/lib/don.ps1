@@ -22,8 +22,11 @@ if ($DryRun) { Write-Host "`n*** CHE DO XEM TRUOC: KHONG THAY DOI GI ***" -Foreg
 # Quy tac an toan khi xoa thu muc
 $allowRoots = @($env:LOCALAPPDATA, $env:APPDATA, $env:TEMP, $env:USERPROFILE, "C:\Windows\Temp", "C:\Windows\Logs", "C:\Windows\LiveKernelReports", "C:\Windows\Minidump", "C:\Windows\SoftwareDistribution\Download", "C:\ProgramData", "C:\Windows\ServiceProfiles") | ForEach-Object { $_.TrimEnd('\').ToLower() }
 $denyRx = '(?i)\\(Documents|Desktop|Downloads|Pictures|Videos|Music|OneDrive|\.ssh|Claude|Claude-Data|cleanyourtv-vhga|TOI-UU-PC|NheTenhPC|Nhe-Tenh-PC)(\\|$)'
-function PathAllowed([string]$p) {
+# Các thư mục hệ thống được phép dọn NỘI DUNG (giữ lại thư mục)
+$allowExact = 'c:\windows\temp', 'c:\windows\logs', 'c:\windows\livekernelreports', 'c:\windows\minidump', 'c:\windows\softwaredistribution\download'
+function PathAllowed([string]$p, [bool]$noiDung = $false) {
   $full = [IO.Path]::GetFullPath($p).TrimEnd('\')
+  if ($noiDung -and $allowExact -contains $full.ToLower()) { return $true }
   if ($full.Length -lt 20) { return $false }
   if ($full -match $denyRx) { return $false }
   foreach ($r in $allowRoots) { if ($full.ToLower().StartsWith($r + "\") -and $full.ToLower() -ne $r) { return $true } }
@@ -52,7 +55,7 @@ foreach ($r in $ord) {
   Step ("Đang làm {0}/{1}: {2}" -f $dem, $todo.Count, $muc)
   switch ($loai) {
     "XOA_NOI_DUNG" {
-      if (-not (PathAllowed $tgt)) { Write-Host "  TU CHOI (duong dan khong nam trong vung an toan): $tgt" -ForegroundColor Red; Rec $id $loai $muc "TU CHOI"; $failed++; break }
+      if (-not (PathAllowed $tgt $true)) { Write-Host "  TU CHOI (duong dan khong nam trong vung an toan): $tgt" -ForegroundColor Red; Rec $id $loai $muc "TU CHOI"; $failed++; break }
       if ($DryRun) { Write-Host "  [xem truoc] se xoa noi dung: $tgt ($(MB (DirSize $tgt)) MB)"; break }
       $b = DirSize $tgt
       Get-ChildItem -LiteralPath $tgt -Force | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue

@@ -1,3 +1,5 @@
+<img src="logo.svg" width="96" alt="Logo Nhẹ Tênh">
+
 # Nhẹ Tênh
 
 Giúp điện thoại Android và máy tính Windows cũ chạy nhẹ hơn. Miễn phí, tiếng Việt, không quảng cáo.
@@ -21,6 +23,13 @@ Lần mở đầu, ứng dụng hỏi bạn có đồng ý tự gửi báo lỗi
 - **Không gửi:** danh sách ứng dụng, tài khoản, tên máy, tên người dùng, đường dẫn tệp, vị trí.
 
 Ứng dụng kết nối GitHub để kiểm tra bản mới. Có thể tắt tự cập nhật trong Cài đặt.
+
+## Nhà phát triển
+Nhẹ Tênh do **Sơn**, nhà phát triển cá nhân tại Việt Nam, xây dựng. Logo là ba ngọn núi của chữ Sơn (山). Đây là dự án cá nhân, không thuộc hãng điện thoại, Microsoft hay công ty nào.
+
+Nơi tải chính thức duy nhất là trang [Releases](../../releases) của kho này. Cách nhận biết bản giả: xem [SECURITY.md](SECURITY.md).
+
+Mã nguồn được công khai để ai cũng kiểm chứng được. Tên "Nhẹ Tênh" và logo chỉ dành cho bản chính thức; bản sửa đổi phải dùng tên và logo khác.
 
 ## Dành cho người phát triển
 - `mobile/` ứng dụng Android, Java thuần. `pc/` ứng dụng Windows, PowerShell và WPF.

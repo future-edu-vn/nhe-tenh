@@ -72,5 +72,6 @@ for i, go in enumerate(GO):
     tap("Làm từng bước ("); expect("Mục 1/"); tap("Dừng")
     sh("input keyevent 4"); time.sleep(2); expect("Nhẹ Tênh")
     tap("Cài đặt"); expect("Tìm app lâu không dùng"); tap("Đổi chế độ"); expect("Bạn muốn làm theo cách nào?")
+    sh("input keyevent 4"); time.sleep(2); tap("Giới thiệu"); expect("Nhà phát triển"); print("  Giới thiệu:", texts(nodes())[:6])
     print("  Các nút: đạt")
 print("\nTẤT CẢ ĐẠT")

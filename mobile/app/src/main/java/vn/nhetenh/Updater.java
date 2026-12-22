@@ -130,6 +130,7 @@ final class Updater {
             StringBuilder hex = new StringBuilder();
             for (byte x : md.digest()) hex.append(String.format("%02x", x));
             if (!hex.toString().equalsIgnoreCase(sha)) throw new Exception("Sai ma kiem tra SHA-256");
+            if (!Integrity.officialApk(c, f.getPath())) throw new Exception("Ban moi sai chu ky");
             state = READY;
         } catch (Exception e) {
             f.delete();

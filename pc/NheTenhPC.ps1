@@ -150,7 +150,7 @@ function Home-Xaml {
       "<StackPanel Orientation=""Horizontal"">" + (Nut "bHoanTac" "Hoàn tác" -le "0,0,10,0") + (Nut "bCaiDat" "Cài đặt" -le "0") + "</StackPanel>"
     }
   }
-  "<StackPanel>$moi$body</StackPanel>"
+  "<StackPanel>$moi$body<Button Name=""bGioiThieu"" Background=""Transparent"" BorderThickness=""0"" Cursor=""Hand"" HorizontalAlignment=""Center"" Margin=""0,16,0,0"" Padding=""12,8"" Foreground=""$($k.phu)"" FontSize=""$(Co 14)"" Content=""Nhẹ Tênh · Nhà phát triển: Sơn · Giới thiệu""/></StackPanel>"
 }
 
 function List-Xaml {
@@ -187,7 +187,16 @@ function Settings-Xaml {
   $cn = if ($Cfg.tuCapNhat) { "Tắt" } else { "Bật" }; $gl = if ($Cfg.guiLoi) { "Tắt" } else { "Bật" }
   "<StackPanel>" + (Txt "Cài đặt" 28 -Dam -le "0,0,0,12") +
   (The ((Txt "Giao diện: $((Skin).ten)" 17 -Dam) + (Nut "bDoiGiaoDien" "Đổi giao diện"))) +
-  (The ((Txt "Phiên bản $Version" 17 -Dam) + (Nut "bTuCapNhat" "$cn tự cập nhật") + (Nut "bGuiLoi" "$gl tự gửi báo lỗi") + (Nut "bGithub" "Mã nguồn trên GitHub"))) + "</StackPanel>"
+  (The ((Txt "Phiên bản $Version" 17 -Dam) + (Nut "bTuCapNhat" "$cn tự cập nhật") + (Nut "bGuiLoi" "$gl tự gửi báo lỗi") + (Nut "bGioiThieu" "Giới thiệu và nhà phát triển"))) + "</StackPanel>"
+}
+function About-Xaml {
+  $k = Skin
+  $d = { param($t) Txt $t 15 $k.phu -le "0,5,0,0" }
+  "<StackPanel>" +
+  (The ("<StackPanel Orientation=""Horizontal""><Image Name=""logo"" Width=""72"" Height=""72"" Margin=""0,0,18,0""/><StackPanel VerticalAlignment=""Center"">" + (Txt "Nhẹ Tênh PC" 26 -Dam) + (Txt "Phiên bản $Version" 15 $k.phu) + "</StackPanel></StackPanel>")) +
+  (The ((Txt "Nhà phát triển" 18 -Dam) + (& $d "Sơn, nhà phát triển cá nhân tại Việt Nam. Logo là ba ngọn núi của chữ Sơn (山).") + (& $d "Đây là dự án cá nhân, không thuộc Microsoft hay công ty nào. Miễn phí, không quảng cáo, không bán dữ liệu.") + (Nut "bTrang" "Trang chính thức") + (Nut "bGopY" "Góp ý, báo lỗi"))) +
+  (The ((Txt "Nguồn tải chính thức" 18 -Dam) + (& $d "github.com/future-edu-vn/nhe-tenh") + (& $d "Bản lấy từ nơi khác có thể đã bị sửa hoặc chèn quảng cáo. Bản cập nhật chỉ được cài khi đúng chữ ký của nhà phát triển."))) +
+  (The ((Txt "Vì sao cần quyền Quản trị?" 18 -Dam) + (& $d "Để dọn thư mục tạm của Windows, gỡ ứng dụng và tắt mục tự khởi động mà bạn đã tick. Quét chỉ xem, kết quả quét chỉ nằm trong máy.") + (& $d "Ứng dụng chỉ dùng mạng để kiểm tra bản mới trên GitHub và gửi báo lỗi nếu bạn đồng ý."))) + "</StackPanel>"
 }
 function Undo-List {
   $o = @()
@@ -218,7 +227,7 @@ function New-Window {
       </ControlTemplate></Setter.Value></Setter>
     </Style>
   </Window.Resources>
-  <DockPanel Name="nen"><DockPanel DockPanel.Dock="Top" Margin="28,18,28,6"><Button Name="bVe" DockPanel.Dock="Right" Style="{StaticResource Nut}" Content="Về trang chủ" FontSize="15"/><TextBlock Name="tieuDe" Text="Nhẹ Tênh PC" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/></DockPanel><Border Name="khung" Padding="28,8,28,22"/></DockPanel>
+  <DockPanel Name="nen"><DockPanel DockPanel.Dock="Top" Margin="28,18,28,6"><Button Name="bVe" DockPanel.Dock="Right" Style="{StaticResource Nut}" Content="Về trang chủ" FontSize="15"/><Image Name="logoTren" Width="38" Height="38" Margin="0,0,12,0"/><TextBlock Name="tieuDe" Text="Nhẹ Tênh PC" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/></DockPanel><Border Name="khung" Padding="28,8,28,22"/></DockPanel>
 </Window>
 "@
   [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader $x))
@@ -226,6 +235,8 @@ function New-Window {
 $W = New-Window
 $Nen = $W.FindName("nen"); $Khung = $W.FindName("khung"); $BVe = $W.FindName("bVe"); $TieuDe = $W.FindName("tieuDe")
 $script:Trang = ""
+$Logo = $null
+try { $Logo = [Windows.Media.Imaging.BitmapFrame]::Create([Uri](Join-Path $Root "icon.png"), "None", "OnLoad"); $W.Icon = $Logo; $W.FindName("logoTren").Source = $Logo } catch { Write-Loi "logo" $_ }
 $script:Job = $null
 
 function El([string]$n) { [Windows.LogicalTreeHelper]::FindLogicalNode($Khung.Child, $n) }
@@ -241,13 +252,13 @@ function Show-Trang([string]$t, [string]$chu = "") {
   $TieuDe.Foreground = $bc.ConvertFromString($k.chu)
   $BVe.Background = $bc.ConvertFromString($k.nhat); $BVe.BorderBrush = $BVe.Background; $BVe.Foreground = $bc.ConvertFromString($k.chu)
   $BVe.Visibility = if ($t -in "home", "busy" -or $Cfg.giaoDien -lt 0 -or $null -eq $Cfg.guiLoi) { "Collapsed" } else { "Visible" }
-  $xaml = switch ($t) { "home" { Home-Xaml } "list" { List-Xaml } "busy" { Busy-Xaml $chu } "skin" { Skin-Xaml } "consent" { Consent-Xaml } "settings" { Settings-Xaml } "undo" { Undo-Xaml } }
+  $xaml = switch ($t) { "home" { Home-Xaml } "list" { List-Xaml } "busy" { Busy-Xaml $chu } "skin" { Skin-Xaml } "consent" { Consent-Xaml } "settings" { Settings-Xaml } "undo" { Undo-Xaml } "about" { About-Xaml } }
   if ($t -notin "list", "busy", "consent") { $xaml = "<ScrollViewer VerticalScrollBarVisibility=""Auto"">$xaml</ScrollViewer>" }
   $Khung.Child = [Windows.Markup.XamlReader]::Parse("<Grid $NS>$xaml</Grid>")
   switch ($t) {
     "home" {
       On "bQuet" { if ($Items.Count) { Show-Trang "list" } else { Start-Quet } }
-      On "bHoanTac" { Show-Trang "undo" }; On "bCaiDat" { Show-Trang "settings" }; On "bCapNhat" { Restart-CapNhat }
+      On "bHoanTac" { Show-Trang "undo" }; On "bCaiDat" { Show-Trang "settings" }; On "bCapNhat" { Restart-CapNhat }; On "bGioiThieu" { Show-Trang "about" }
     }
     "list" {
       $v = [Windows.Data.CollectionViewSource]::GetDefaultView($Items)
@@ -262,7 +273,12 @@ function Show-Trang([string]$t, [string]$chu = "") {
       On "bDoiGiaoDien" { Show-Trang "skin" }
       On "bTuCapNhat" { $Cfg.tuCapNhat = -not $Cfg.tuCapNhat; Save-Cfg; Show-Trang "settings" }
       On "bGuiLoi" { if ($Cfg.guiLoi) { $Cfg.guiLoi = $false; Save-Cfg; Show-Trang "settings" } else { Show-Trang "consent" } }
-      On "bGithub" { Start-Process explorer.exe "https://github.com/future-edu-vn/nhe-tenh" }
+      On "bGioiThieu" { Show-Trang "about" }
+    }
+    "about" {
+      if ($Logo) { (El "logo").Source = $Logo }
+      On "bTrang" { Start-Process explorer.exe "https://github.com/future-edu-vn/nhe-tenh" }
+      On "bGopY" { Start-Process explorer.exe "https://github.com/future-edu-vn/nhe-tenh/issues" }
     }
     "undo" { for ($i = 0; $i -lt $script:Undo.Count; $i++) { $f = $script:Undo[$i].File; On "bUndo$i" { Start-Viec "Đang bật lại" "hoan-tac.ps1" "-File `"$f`"" { Show-Trang "undo" } }.GetNewClosure() } }
   }
@@ -343,7 +359,7 @@ if ($SelfTest) {
   $W.ShowInTaskbar = $false; $W.Show()
   foreach ($s in 0..4) {
     $Cfg.giaoDien = $s
-    foreach ($t in "home", "list", "undo", "settings", "skin", "consent", "busy") {
+    foreach ($t in "home", "list", "undo", "settings", "about", "skin", "consent", "busy") {
       Show-Trang $t "Đang thử"
       $W.Dispatcher.Invoke([action] {}, [Windows.Threading.DispatcherPriority]::ApplicationIdle)
       $r = New-Object Windows.Media.Imaging.RenderTargetBitmap ([int]$Nen.ActualWidth), ([int]$Nen.ActualHeight), 96, 96, ([Windows.Media.PixelFormats]::Pbgra32)
@@ -353,7 +369,7 @@ if ($SelfTest) {
     }
   }
   $W.Close()
-  Write-Host "Tu kiem tra xong: 35 trang"
+  Write-Host "Tu kiem tra xong: 40 trang"
   exit 0
 }
 

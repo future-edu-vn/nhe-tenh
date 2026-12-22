@@ -48,7 +48,7 @@ function RunCmd([string]$cmdline) {
 
 $script:RegKeys = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*", "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*", "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*"
 # Ung dung KHONG bao gio de xuat/go: runtime, driver, bao mat, Office, thanh phan he thong
-$script:ProtectedAppRx = '(?i)^(Microsoft Visual C\+\+|Microsoft \.NET|Microsoft Windows Desktop Runtime|Microsoft ASP\.NET|Microsoft Edge( WebView2.*)?$|Microsoft Update Health|Microsoft Office|Microsoft 365|Microsoft OneDrive|Update for|Security Update|Hotfix|Windows (Driver|Subsystem|Defender|Security|PC Health)|Intel|Realtek|NVIDIA|AMD |Qualcomm|Synaptics|Google Chrome$|Mozilla Firefox|ESET|Kaspersky|Bitdefender|McAfee (Total|LiveSafe)|Norton|Avast|Avira|Malwarebytes)'
+$script:ProtectedAppRx = '(?i)^(Nhẹ Tênh|Microsoft Visual C\+\+|Microsoft \.NET|Microsoft Windows Desktop Runtime|Microsoft ASP\.NET|Microsoft Edge( WebView2.*)?$|Microsoft Update Health|Microsoft Office|Microsoft 365|Microsoft OneDrive|Update for|Security Update|Hotfix|Windows (Driver|Subsystem|Defender|Security|PC Health)|Intel|Realtek|NVIDIA|AMD |Qualcomm|Synaptics|Google Chrome$|Mozilla Firefox|ESET|Kaspersky|Bitdefender|McAfee (Total|LiveSafe)|Norton|Avast|Avira|Malwarebytes)'
 $script:ProtectedPubRx = '(?i)(Intel|NVIDIA|Advanced Micro Devices|Realtek|Qualcomm)'
 function IsProtectedApp($name, $pub) { ($name -match $script:ProtectedAppRx) -or ($pub -match $script:ProtectedPubRx) }
 

@@ -127,7 +127,7 @@ public class SettingsPage extends ScrollView implements Page {
         c.addView(Ui.button(a, (rep ? "Tắt" : "Bật") + " tự gửi báo lỗi", v -> {
             if (rep) { Prefs.setReportConsent(a, Prefs.NO); Report.clear(); refresh(); } else a.open(MainActivity.CONSENT);
         }));
-        c.addView(Ui.button(a, "Mã nguồn trên GitHub", v -> web("https://github.com/" + Updater.REPO)));
+        c.addView(Ui.button(a, "Giới thiệu và nhà phát triển", v -> a.open(MainActivity.ABOUT)));
     }
 
     private void topRam(String out) {

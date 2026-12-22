@@ -13,10 +13,10 @@ import android.widget.Toast;
 
 public class MainActivity extends Activity implements ShellClient.StateListener {
 
-    static final int HOME = 0, OPT = 1, UNDO = 2, SETTINGS = 3, MODE = 4, SKIN = 5, CONSENT = 6;
-    private static final String[] TITLES = {"", "Tối ưu", "Hoàn tác", "Cài đặt", "Chế độ", "Giao diện", "Báo lỗi"};
+    static final int HOME = 0, OPT = 1, UNDO = 2, SETTINGS = 3, MODE = 4, SKIN = 5, CONSENT = 6, ABOUT = 7;
+    private static final String[] TITLES = {"", "Tối ưu", "Hoàn tác", "Cài đặt", "Chế độ", "Giao diện", "Báo lỗi", "Giới thiệu"};
 
-    private final View[] pages = new View[7];
+    private final View[] pages = new View[8];
     private final Button[] tabs = new Button[4];
     private LinearLayout backBar, tabBar;
     private TextView backTitle;
@@ -115,6 +115,7 @@ public class MainActivity extends Activity implements ShellClient.StateListener 
                 case OPT: pages[i] = new PageSuggest(this); break;
                 case UNDO: pages[i] = new PageLog(this); break;
                 case SETTINGS: pages[i] = new SettingsPage(this); break;
+                case ABOUT: pages[i] = new AboutPage(this); break;
                 default: pages[i] = new PickPage(this, i);
             }
         }

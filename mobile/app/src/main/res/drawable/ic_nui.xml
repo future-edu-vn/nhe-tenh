@@ -1,0 +1,8 @@
+<!-- Logo Nhẹ Tênh: ba ngọn núi của chữ Sơn, nổi trên một dải mây -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#8CC9BF" android:pathData="M26,67 C31,62 33,49 38,49 C42,49 43.5,57 46,62 C40,63 32,64 26,67Z" />
+    <path android:fillColor="#8CC9BF" android:pathData="M82,67 C77,62 75,49 70,49 C66,49 64.5,57 62,62 C68,63 76,64 82,67Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M38,67 C46,58 48,31 54,31 C60,31 62,58 70,67 C60,63 48,63 38,67Z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:pathData="M27,76 C38,68 47,71 54,74 C62,77.5 71,78 81,72" />
+</vector>

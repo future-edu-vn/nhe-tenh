@@ -48,7 +48,11 @@ public class HomePage extends ScrollView implements Page {
             case Skin.KHOI_MAU: khoiMau(); break;
             default: phieuKham();
         }
-        Ui.gap(root, 18);
+        TextView by = Ui.text(a, "Nhẹ Tênh · Nhà phát triển: Sơn · Giới thiệu", 13, false, Skin.cur.muted);
+        by.setGravity(Gravity.CENTER);
+        by.setPadding(Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16));
+        by.setOnClickListener(go(MainActivity.ABOUT));
+        root.addView(by);
     }
 
     // ---------- Phần dùng chung ----------
@@ -70,6 +74,12 @@ public class HomePage extends ScrollView implements Page {
         b.setMaxLines(1);
         h.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(h);
+        if (!Integrity.official(a)) {
+            LinearLayout w = Ui.card(a);
+            w.addView(Ui.text(a, "Bản này không mang chữ ký của nhà phát triển", 15, true, Skin.cur.bad));
+            w.addView(Ui.button(a, "Xem cách lấy bản chính thức", go(MainActivity.ABOUT)));
+            root.addView(w);
+        }
         updateCard();
     }
 
