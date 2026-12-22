@@ -1,0 +1,73 @@
+"""Bấm thật các nút trong máy ảo và kiểm tra chữ hiện ra ở từng màn hình, cho cả 5 giao diện."""
+import re, subprocess, sys, time
+import xml.etree.ElementTree as ET
+
+P = "vn.nhetenh"
+PREF = f"/data/data/{P}/shared_prefs"
+
+
+def sh(c, t=60):
+    return subprocess.run(["adb", "shell", c], capture_output=True, text=True, timeout=t).stdout
+
+
+def nodes():
+    for _ in range(5):
+        sh("rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml")
+        x = sh("cat /sdcard/u.xml")
+        if "<hierarchy" in x:
+            return list(ET.fromstring(x[x.index("<"):]).iter("node"))
+        time.sleep(2)
+    raise SystemExit("Không đọc được màn hình")
+
+
+def texts(ns):
+    return [n.get("text") for n in ns if n.get("text")]
+
+
+def tap(label):
+    for _ in range(6):
+        ns = nodes()
+        for n in ns:
+            if label in (n.get("text") or ""):
+                a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds")))
+                if d - b > 8:
+                    sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
+                    time.sleep(2.5)
+                    return
+        sh("input swipe 500 1300 500 700 250")
+        time.sleep(1)
+    print("Đang thấy:", texts(ns)); raise SystemExit(f"Không tìm thấy nút: {label}")
+
+
+def expect(*need):
+    for _ in range(6):
+        t = texts(nodes())
+        if all(any(w in x for x in t) for w in need):
+            return t
+        time.sleep(2)
+    print("Đang thấy:", t); raise SystemExit(f"Thiếu chữ: {need}")
+
+
+def start():
+    sh(f"am start -W -n {P}/.MainActivity"); time.sleep(4)
+
+
+sh(f"pm clear {P}"); start()
+expect("Chọn giao diện bạn thích"); tap("Chọn giao diện này")
+expect("Bạn muốn làm theo cách nào?"); tap("Có hướng dẫn")
+expect("Tự động gửi báo lỗi?"); tap("Không gửi")
+print("Lần mở đầu: đạt")
+
+GO = ["Xem và xử lý", "Làm máy nhẹ hơn", "Giảm tải ngay", "Ừ, xem", "Làm nhẹ máy"]
+for i, go in enumerate(GO):
+    sh(f"am force-stop {P}")
+    sh(f"sed -i 's/name=\"skin\" value=\"[0-9]*\"/name=\"skin\" value=\"{i}\"/' {PREF}/nhetenh.xml")
+    start()
+    print(f"\nGiao diện {i + 1}:", expect("Nhẹ Tênh"))
+    tap(go)
+    print("  Tối ưu:", expect("Làm từng bước", "Quét lại")[:8])
+    tap("Làm từng bước ("); expect("Mục 1/"); tap("Dừng")
+    sh("input keyevent 4"); time.sleep(2); expect("Nhẹ Tênh")
+    tap("Cài đặt"); expect("Tìm app lâu không dùng"); tap("Đổi chế độ"); expect("Bạn muốn làm theo cách nào?")
+    print("  Các nút: đạt")
+print("\nTẤT CẢ ĐẠT")
