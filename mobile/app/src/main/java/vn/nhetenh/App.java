@@ -7,6 +7,7 @@ public class App extends Application {
     public void onCreate() {
         super.onCreate();
         Report.install(this);
+        L.load(this);
         Skin.cur = Skin.of(Prefs.skin(this));
     }
 }

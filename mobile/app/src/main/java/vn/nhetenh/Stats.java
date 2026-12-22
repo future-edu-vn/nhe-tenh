@@ -10,7 +10,6 @@ import android.os.Environment;
 import android.os.StatFs;
 
 import java.util.List;
-import java.util.Locale;
 
 /** Số liệu máy và kết quả quét gần nhất, dùng chung cho 5 giao diện. */
 final class Stats {
@@ -55,26 +54,22 @@ final class Stats {
     static boolean scanned() { return junk >= 0; }
     static int tasks() { return Math.max(0, junk) + (anim ? 1 : 0); }
 
-    String freeText() { return String.format(new Locale("vi"), "%.1f GB", diskFree / 1073741824.0); }
+    String freeText() { return String.format(L.locale(), "%.1f GB", diskFree / 1073741824.0); }
     String tempText() { return Math.round(temp) + "°C"; }
     boolean ramHigh() { return ramPct >= 80; }
     boolean diskLow() { return diskPct >= 85; }
 
     /** Một câu kết luận, chỉ nói điều đo được. */
     String verdict() {
-        if (!scanned()) return "Đang xem máy của bạn...";
+        if (!scanned()) return L.s("scanning");
         int t = tasks();
-        if (t == 0) return diskLow() ? "Máy gọn, nhưng sắp hết chỗ trống" : "Máy đang gọn gàng";
-        return (ramHigh() || diskLow() ? "Máy hơi nặng, có " : "Có ") + t + " việc nên làm";
+        if (t == 0) return L.s(diskLow() ? "tidy_full" : "tidy");
+        return L.s(ramHigh() || diskLow() ? "tasks_heavy" : "tasks", t);
     }
 
     static String taskText() {
-        if (!scanned()) return "Đang quét ứng dụng...";
-        StringBuilder sb = new StringBuilder();
-        if (junk > 0) sb.append("tắt ").append(junk).append(" ứng dụng rác của hãng");
-        if (anim) sb.append(sb.length() > 0 ? ", " : "").append("giảm hiệu ứng chuyển cảnh");
-        if (sb.length() == 0) return "Không có việc gì bắt buộc phải làm.";
-        sb.setCharAt(0, Character.toUpperCase(sb.charAt(0)));
-        return sb.append('.').toString();
+        if (!scanned()) return L.s("scanning");
+        if (tasks() == 0) return L.s("none");
+        return (junk > 0 ? "• " + L.s("junk_n", junk) : "") + (junk > 0 && anim ? "\n" : "") + (anim ? "• " + L.s("anim") : "");
     }
 }

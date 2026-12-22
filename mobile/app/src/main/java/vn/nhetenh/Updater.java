@@ -61,12 +61,12 @@ final class Updater {
                         newVersion = m.getString("version");
                         notes = m.optString("notes");
                         if (state == NONE) state = AVAILABLE;
-                        msg = "Có bản mới " + newVersion;
+                        msg = L.s("upd_new", newVersion);
                     } else {
-                        msg = "Bạn đang dùng bản mới nhất";
+                        msg = L.s("upd_latest");
                     }
                 } catch (Exception e) {
-                    msg = "Chưa kiểm tra được, hãy thử lại khi có mạng";
+                    msg = L.s("upd_offline");
                 }
             }
             Report.flush(c);
@@ -82,7 +82,7 @@ final class Updater {
         IO.execute(() -> {
             if (state == AVAILABLE) download(c);
             boolean ok = state == READY && install(c, true);
-            ShellClient.post(() -> cb.done(ok ? null : "Chưa tải được bản mới, hãy thử lại"));
+            ShellClient.post(() -> cb.done(ok ? null : L.s("upd_failed")));
         });
     }
 

@@ -8,7 +8,7 @@
     "*"
    ],
    "tier": 1,
-   "why": "Facebook cài sẵn, chạy nền"
+   "cat": "c_pre"
   },
   {
    "pkg": "com.facebook.services",
@@ -16,7 +16,7 @@
     "*"
    ],
    "tier": 1,
-   "why": "Facebook cài sẵn, chạy nền"
+   "cat": "c_pre"
   },
   {
    "pkg": "com.facebook.system",
@@ -24,7 +24,7 @@
     "*"
    ],
    "tier": 1,
-   "why": "Facebook cài sẵn, chạy nền"
+   "cat": "c_pre"
   },
   {
    "pkg": "com.netflix.partner.activation",
@@ -32,7 +32,7 @@
     "*"
    ],
    "tier": 1,
-   "why": "Netflix cài sẵn, chạy nền"
+   "cat": "c_pre"
   },
   {
    "pkg": "com.heytap.pictorial",
@@ -42,7 +42,7 @@
     "oneplus"
    ],
    "tier": 1,
-   "why": "Màn hình khóa tự đổi hình, quảng cáo"
+   "cat": "c_ads"
   },
   {
    "pkg": "com.nearme.statistics.rom",
@@ -52,7 +52,7 @@
     "oneplus"
    ],
    "tier": 1,
-   "why": "Thu thập thống kê hệ thống"
+   "cat": "c_stat"
   },
   {
    "pkg": "com.heytap.browser",
@@ -62,7 +62,7 @@
     "oneplus"
    ],
    "tier": 2,
-   "why": "Trình duyệt mặc định của hãng"
+   "cat": "c_web"
   },
   {
    "pkg": "com.heytap.music",
@@ -72,7 +72,7 @@
     "oneplus"
    ],
    "tier": 2,
-   "why": "Ứng dụng nghe nhạc của hãng"
+   "cat": "c_media"
   },
   {
    "pkg": "com.heytap.cloud",
@@ -82,7 +82,7 @@
     "oneplus"
    ],
    "tier": 2,
-   "why": "Lưu trữ đám mây của hãng, giữ nếu đang sao lưu"
+   "cat": "c_cloud"
   },
   {
    "pkg": "com.heytap.market",
@@ -92,7 +92,7 @@
     "oneplus"
    ],
    "tier": 2,
-   "why": "Kho ứng dụng của hãng"
+   "cat": "c_store"
   },
   {
    "pkg": "com.nearme.gamecenter",
@@ -102,7 +102,7 @@
     "oneplus"
    ],
    "tier": 2,
-   "why": "Trung tâm game của hãng"
+   "cat": "c_game"
   },
   {
    "pkg": "com.miui.analytics",
@@ -112,7 +112,7 @@
     "poco"
    ],
    "tier": 1,
-   "why": "Thu thập phân tích sử dụng"
+   "cat": "c_stat"
   },
   {
    "pkg": "com.miui.bugreport",
@@ -122,7 +122,7 @@
     "poco"
    ],
    "tier": 1,
-   "why": "Báo cáo lỗi tự động"
+   "cat": "c_stat"
   },
   {
    "pkg": "com.xiaomi.mipicks",
@@ -132,7 +132,7 @@
     "poco"
    ],
    "tier": 2,
-   "why": "GetApps, kho ứng dụng gợi ý"
+   "cat": "c_store"
   },
   {
    "pkg": "com.miui.msa.global",
@@ -142,7 +142,7 @@
     "poco"
    ],
    "tier": 2,
-   "why": "Dịch vụ quảng cáo hệ thống"
+   "cat": "c_ads"
   },
   {
    "pkg": "com.samsung.android.app.tips",
@@ -150,7 +150,7 @@
     "samsung"
    ],
    "tier": 1,
-   "why": "Mẹo sử dụng"
+   "cat": "c_assist"
   },
   {
    "pkg": "com.samsung.android.game.gamehome",
@@ -158,7 +158,7 @@
     "samsung"
    ],
    "tier": 2,
-   "why": "Game Launcher"
+   "cat": "c_game"
   },
   {
    "pkg": "com.samsung.android.bixby.agent",
@@ -166,7 +166,7 @@
     "samsung"
    ],
    "tier": 2,
-   "why": "Trợ lý Bixby"
+   "cat": "c_assist"
   },
   {
    "pkg": "com.samsung.android.arzone",
@@ -174,7 +174,7 @@
     "samsung"
    ],
    "tier": 2,
-   "why": "AR Zone"
+   "cat": "c_assist"
   },
   {
    "pkg": "com.google.android.videos",
@@ -182,7 +182,7 @@
     "*"
    ],
    "tier": 2,
-   "why": "Ứng dụng xem phim Google, ít dùng"
+   "cat": "c_media"
   },
   {
    "pkg": "com.mi.globalbrowser",
@@ -192,7 +192,7 @@
     "poco"
    ],
    "tier": 2,
-   "why": "Trình duyệt Mi, có quảng cáo"
+   "cat": "c_web"
   },
   {
    "pkg": "com.miui.player",
@@ -202,7 +202,7 @@
     "poco"
    ],
    "tier": 2,
-   "why": "Ứng dụng nghe nhạc Mi"
+   "cat": "c_media"
   },
   {
    "pkg": "com.miui.videoplayer",
@@ -212,7 +212,7 @@
     "poco"
    ],
    "tier": 2,
-   "why": "Ứng dụng xem video Mi"
+   "cat": "c_media"
   },
   {
    "pkg": "com.miui.yellowpage",
@@ -222,7 +222,7 @@
     "poco"
    ],
    "tier": 2,
-   "why": "Trang vàng, gợi ý số điện thoại"
+   "cat": "c_ads"
   },
   {
    "pkg": "com.miui.hybrid",
@@ -232,7 +232,7 @@
     "poco"
    ],
    "tier": 2,
-   "why": "Ứng dụng nhanh (quick apps)"
+   "cat": "c_assist"
   },
   {
    "pkg": "com.xiaomi.glgm",
@@ -242,7 +242,7 @@
     "poco"
    ],
    "tier": 2,
-   "why": "Game Center của hãng"
+   "cat": "c_game"
   },
   {
    "pkg": "com.heytap.themestore",
@@ -252,7 +252,7 @@
     "oneplus"
    ],
    "tier": 2,
-   "why": "Cửa hàng giao diện của hãng"
+   "cat": "c_store"
   },
   {
    "pkg": "com.coloros.assistantscreen",
@@ -262,7 +262,7 @@
     "oneplus"
    ],
    "tier": 2,
-   "why": "Màn hình trợ lý vuốt phải"
+   "cat": "c_assist"
   },
   {
    "pkg": "com.vivo.browser",
@@ -270,7 +270,7 @@
     "vivo"
    ],
    "tier": 2,
-   "why": "Trình duyệt của hãng"
+   "cat": "c_web"
   },
   {
    "pkg": "com.vivo.game",
@@ -278,7 +278,7 @@
     "vivo"
    ],
    "tier": 2,
-   "why": "Trung tâm game của hãng"
+   "cat": "c_game"
   },
   {
    "pkg": "com.bbk.appstore",
@@ -286,7 +286,7 @@
     "vivo"
    ],
    "tier": 2,
-   "why": "Kho ứng dụng của hãng"
+   "cat": "c_store"
   },
   {
    "pkg": "com.samsung.android.app.spage",
@@ -294,7 +294,7 @@
     "samsung"
    ],
    "tier": 2,
-   "why": "Samsung Free / Bixby Home"
+   "cat": "c_assist"
   },
   {
    "pkg": "com.samsung.android.visionintelligence",
@@ -302,7 +302,7 @@
     "samsung"
    ],
    "tier": 2,
-   "why": "Bixby Vision"
+   "cat": "c_assist"
   }
  ]
 }

@@ -1,1 +1,1 @@
-Bản phát hành đầu tiên: 5 giao diện để chọn, có hướng dẫn từng bước, tự cập nhật.
+Có 13 ngôn ngữ. Trang xem app tốn RAM kèm biểu tượng. Cửa sổ báo tiến trình khi app đang xử lý. Câu chữ gọn hơn.

@@ -8,6 +8,8 @@ import java.util.List;
 /** Ap dung va hoan tac thay doi qua Shizuku. Moi lenh deu dung ten goi da kiem tra, khong noi chuoi tu nguoi dung. */
 public final class Actions {
 
+    /** Gọi trên luồng chính trước khi xử lý mục thứ i (tính từ 1). */
+    public interface Step { void onStep(int i, String name); }
     public interface Done { void onDone(int ok, int fail); }
 
     private Actions() { }
@@ -25,11 +27,13 @@ public final class Actions {
         return new String[]{"window_animation_scale", "transition_animation_scale", "animator_duration_scale"};
     }
 
-    public static void applyAsync(Context ctx, List<Suggestion> list, Done cb) {
+    public static void applyAsync(Context ctx, List<Suggestion> list, Step step, Done cb) {
         Context app = ctx.getApplicationContext();
         ShellClient.runBackground(() -> {
-            int ok = 0, fail = 0;
+            int ok = 0, fail = 0, n = 0;
             for (Suggestion s : list) {
+                int at = ++n;
+                ShellClient.post(() -> step.onStep(at, s.label));
                 boolean good = false;
                 String prev = "";
                 if (s.kind == Suggestion.DISABLE && ShellClient.validPkg(s.pkg)) {
@@ -64,11 +68,13 @@ public final class Actions {
         });
     }
 
-    public static void undoAsync(Context ctx, List<ActionLog.Entry> list, Done cb) {
+    public static void undoAsync(Context ctx, List<ActionLog.Entry> list, Step step, Done cb) {
         Context app = ctx.getApplicationContext();
         ShellClient.runBackground(() -> {
-            int ok = 0, fail = 0;
+            int ok = 0, fail = 0, n = 0;
             for (ActionLog.Entry e : list) {
+                int at = ++n;
+                ShellClient.post(() -> step.onStep(at, e.label));
                 if (e.undone) continue;
                 boolean good = false;
                 if (e.kind == Suggestion.DISABLE && ShellClient.validPkg(e.pkg)) {

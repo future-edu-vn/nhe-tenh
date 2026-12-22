@@ -79,9 +79,10 @@ public final class Scanner {
             Suggestion s = new Suggestion();
             s.kind = Suggestion.ANIM;
             s.pkg = "_anim";
-            s.label = "Giảm hiệu ứng chuyển cảnh (0.5x)";
-            s.group = "Hệ thống";
-            s.why = "Mở/đóng ứng dụng nhanh hơn. Hiện đang " + w + "x";
+            s.label = L.s("anim");
+            s.rank = 0;
+            s.group = L.s("g_sys");
+            s.why = L.s("anim_d", w);
             s.tier = 1;
             s.checked = true;
             out.add(s);
@@ -101,7 +102,8 @@ public final class Scanner {
                 s.kind = Suggestion.DISABLE;
                 s.pkg = pkg;
                 s.label = label;
-                s.group = rule.tier == 1 ? "Rác của hãng (nên tắt)" : "Của hãng (cân nhắc)";
+                s.rank = rule.tier == 1 ? 1 : 3;
+                s.group = L.s(rule.tier == 1 ? "g_junk" : "g_maybe");
                 s.why = rule.why;
                 s.tier = rule.tier;
                 s.checked = rule.tier == 1;
@@ -120,9 +122,10 @@ public final class Scanner {
                     s.kind = Suggestion.RESTRICT;
                     s.pkg = pkg;
                     s.label = label;
-                    s.group = "Ít dùng (hạn chế chạy nền)";
-                    String when = last <= 0 ? "Không thấy dùng trong 90 ngày" : "Lần dùng cuối: " + days + " ngày trước";
-                    s.why = crit ? when + ". Ứng dụng bảo mật/mạng, thường cần chạy nền: nên giữ nguyên" : when;
+                    s.rank = 2;
+                    s.group = L.s("g_unused");
+                    String when = last <= 0 ? L.s("not_seen") : L.s("last", days);
+                    s.why = crit ? when + "\n" + L.s("keep") : when;
                     s.tier = crit ? 3 : (days >= 30 ? 1 : 2);
                     s.checked = false;   // ung dung cua nguoi dung: khong bao gio chon san
                     s.lastUsed = last;
@@ -133,19 +136,12 @@ public final class Scanner {
         }
 
         Collections.sort(out, (a, b) -> {
-            int g = groupRank(a.group) - groupRank(b.group);
+            int g = a.rank - b.rank;
             if (g != 0) return g;
             if (a.tier != b.tier) return a.tier - b.tier;
             return a.label.compareToIgnoreCase(b.label);
         });
         return out;
-    }
-
-    static int groupRank(String g) {
-        if (g.startsWith("Hệ thống")) return 0;
-        if (g.startsWith("Rác")) return 1;
-        if (g.startsWith("Ít dùng")) return 2;
-        return 3;
     }
 
     static float animScale(Context ctx, String key) {

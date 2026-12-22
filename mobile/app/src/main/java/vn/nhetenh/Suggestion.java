@@ -10,6 +10,8 @@ public class Suggestion {
     public String pkg = "";
     public String label = "";
     public String group = "";
+    /** 0 hệ thống, 1 rác của hãng, 2 ít dùng, 3 cân nhắc. */
+    public int rank;
     public String why = "";
     public int tier = 1;
     public boolean checked;

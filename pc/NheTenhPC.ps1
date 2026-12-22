@@ -194,7 +194,7 @@ function About-Xaml {
   $d = { param($t) Txt $t 15 $k.phu -le "0,5,0,0" }
   "<StackPanel>" +
   (The ("<StackPanel Orientation=""Horizontal""><Image Name=""logo"" Width=""72"" Height=""72"" Margin=""0,0,18,0""/><StackPanel VerticalAlignment=""Center"">" + (Txt "Nhẹ Tênh PC" 26 -Dam) + (Txt "Phiên bản $Version" 15 $k.phu) + "</StackPanel></StackPanel>")) +
-  (The ((Txt "Nhà phát triển" 18 -Dam) + (& $d "Đặng Ngọc Sơn, nhà phát triển cá nhân tại Việt Nam. Logo là ba ngọn núi của chữ Sơn (山).") + (& $d "Đây là dự án cá nhân, không thuộc Microsoft hay công ty nào. Miễn phí, không quảng cáo, không bán dữ liệu.") + (& $d "Email: sondn3105@gmail.com") + (Nut "bEmail" "Gửi email góp ý") + (Nut "bTrang" "Trang chính thức") + (Nut "bGopY" "Báo lỗi trên GitHub"))) +
+  (The ((Txt "Nhà phát triển" 18 -Dam) + (& $d "Đặng Ngọc Sơn, nhà phát triển cá nhân tại Việt Nam.") + (& $d "Đây là dự án cá nhân, không thuộc Microsoft hay công ty nào. Miễn phí, không quảng cáo, không bán dữ liệu.") + (& $d "Email: sondn3105@gmail.com") + (Nut "bEmail" "Gửi email góp ý") + (Nut "bTrang" "Trang chính thức") + (Nut "bGopY" "Báo lỗi trên GitHub"))) +
   (The ((Txt "Nguồn tải chính thức" 18 -Dam) + (& $d "github.com/future-edu-vn/nhe-tenh") + (& $d "Bản lấy từ nơi khác có thể đã bị sửa hoặc chèn quảng cáo. Bản cập nhật chỉ được cài khi đúng chữ ký của nhà phát triển."))) +
   (The ((Txt "Vì sao cần quyền Quản trị?" 18 -Dam) + (& $d "Để dọn thư mục tạm của Windows, gỡ ứng dụng và tắt mục tự khởi động mà bạn đã tick. Quét chỉ xem, kết quả quét chỉ nằm trong máy.") + (& $d "Ứng dụng chỉ dùng mạng để kiểm tra bản mới trên GitHub và gửi báo lỗi nếu bạn đồng ý."))) + "</StackPanel>"
 }

@@ -44,7 +44,7 @@ public final class Rules {
                 Rule r = new Rule();
                 r.pkg = o.getString("pkg");
                 r.tier = o.optInt("tier", 2);
-                r.why = o.optString("why", "");
+                r.why = L.s(o.optString("cat", "c_pre"));
                 map.put(r.pkg, r);
             }
         } catch (Exception ignored) {

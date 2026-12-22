@@ -19,6 +19,10 @@ final class Prefs {
     static int skin(Context c) { return sp(c).getInt("skin", -1); }
     static void setSkin(Context c, int s) { sp(c).edit().putInt("skin", s).apply(); }
 
+    /** Mã ngôn ngữ; rỗng = theo máy. */
+    static String lang(Context c) { return sp(c).getString("lang", ""); }
+    static void setLang(Context c, String l) { sp(c).edit().putString("lang", l).commit(); }
+
     static int reportConsent(Context c) { return sp(c).getInt("report", ASK); }
     static void setReportConsent(Context c, int v) { sp(c).edit().putInt("report", v).apply(); }
 

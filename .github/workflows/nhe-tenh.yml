@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Kiểm tra 13 ngôn ngữ
+        run: python3 tools/kiem_ngon_ngu.py
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with: { distribution: temurin, java-version: "17", cache: gradle }
       # Việc này chạy mã của bên thứ ba (máy ảo) nên KHÔNG được chạm vào khóa ký. Bản ở đây chỉ để thử.
@@ -27,12 +29,17 @@ jobs:
       - run: cp mobile/app/build/outputs/apk/release/app-release.apk NheTenh.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with: { name: mobile, path: NheTenh.apk }
+      - name: Tải Shizuku chính thức để thử chế độ Tự động
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download -R RikkaApps/Shizuku -p '*.apk' -O shizuku.apk
+          sha256sum shizuku.apk
       - name: Bật máy ảo
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Mở thử trên Android 10
-        timeout-minutes: 18
+        timeout-minutes: 28
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
           api-level: 29

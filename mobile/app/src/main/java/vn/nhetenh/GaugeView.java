@@ -16,7 +16,7 @@ final class GaugeView extends View {
     GaugeView(Context c, int pct) {
         super(c);
         this.pct = pct;
-        setContentDescription("RAM đang dùng " + pct + " phần trăm");
+        setContentDescription(L.s("ram_used") + " " + pct + "%");
     }
 
     @Override
@@ -41,7 +41,7 @@ final class GaugeView extends View {
         p.setTypeface(Typeface.DEFAULT);
         p.setColor(Skin.cur.muted);
         p.setTextSize(Ui.dp(c, 16));
-        cv.drawText("RAM đang dùng", cx, cy - Ui.dp(c, 42), p);
+        cv.drawText(L.s("ram_used"), cx, cy - Ui.dp(c, 42), p);
         p.setColor(Skin.cur.ink);
         p.setTypeface(Typeface.DEFAULT_BOLD);
         p.setTextSize(Ui.dp(c, 66));

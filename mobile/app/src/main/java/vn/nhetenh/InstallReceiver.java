@@ -19,7 +19,7 @@ public class InstallReceiver extends BroadcastReceiver {
             if (fg && ask != null) c.startActivity(ask.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } else if (st != PackageInstaller.STATUS_SUCCESS && st != PackageInstaller.STATUS_FAILURE_ABORTED) {
             Report.note("update-status-" + st, String.valueOf(i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)));
-            if (fg) Toast.makeText(c, "Máy không cài được bản mới", Toast.LENGTH_LONG).show();
+            if (fg) Toast.makeText(c, L.s("upd_failed"), Toast.LENGTH_LONG).show();
         }
     }
 }

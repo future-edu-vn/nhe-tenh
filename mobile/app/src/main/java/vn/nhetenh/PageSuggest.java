@@ -32,6 +32,7 @@ public class PageSuggest extends LinearLayout implements Page {
     private final List<Object> rows = new ArrayList<>();
     private final List<Suggestion> all = new ArrayList<>();
     private boolean loading;
+    private Busy busy;
     private List<Suggestion> guide;
     private int guideIdx;
     private boolean guideOpened;
@@ -48,8 +49,8 @@ public class PageSuggest extends LinearLayout implements Page {
         bar.setOrientation(HORIZONTAL);
         int p = Ui.dp(c, 8);
         bar.setPadding(Ui.dp(c, 14), p, Ui.dp(c, 14), 0);
-        Button rescan = Ui.button(c, "Quét lại", v -> refresh());
-        Button none = Ui.button(c, "Bỏ chọn hết", v -> {
+        Button rescan = Ui.button(c, L.s("rescan"), v -> { busy = Busy.show((MainActivity) c, L.s("scanning")); refresh(); });
+        Button none = Ui.button(c, L.s("select_none"), v -> {
             for (Suggestion s : all) s.checked = false;
             adapter.notifyDataSetChanged();
             updateButton();
@@ -82,7 +83,7 @@ public class PageSuggest extends LinearLayout implements Page {
         updateButton();
         if (loading) return;
         loading = true;
-        status.setText("Đang quét...");
+        status.setText(L.s("scanning"));
         Scanner.scanAsync(getContext(), (list, usageOk) -> {
             loading = false;
             // Quét lại không làm mất lựa chọn người dùng vừa tick
@@ -98,35 +99,20 @@ public class PageSuggest extends LinearLayout implements Page {
             rows.clear();
             String g = null;
             for (Suggestion s : list) {
-                if (!s.group.equals(g)) { g = s.group; rows.add(new String[]{g, hint(g)}); }
+                if (!s.group.equals(g)) { g = s.group; rows.add(new String[]{g, L.s(new String[]{"g_sys_d", "g_junk_d", "g_unused_d", "g_maybe_d"}[s.rank])}); }
                 rows.add(s);
             }
             adapter.notifyDataSetChanged();
-            String note = usageOk ? "" : "\nChưa có quyền xem thời gian dùng nên chưa liệt kê app ít dùng (xem Cài đặt).";
-            status.setText(list.isEmpty() ? "Máy đã gọn, không có đề xuất nào." + note
-                    : "Tìm thấy " + list.size() + " đề xuất. Mục đã tick là mục an toàn nên làm." + note);
+            String note = usageOk ? "" : "\n" + L.s("no_usage");
+            status.setText((list.isEmpty() ? L.s("none") : L.s("found", list.size())) + note);
             updateButton();
+            if (busy != null) { busy.done(status.getText().toString(), ""); busy = null; }
         });
-    }
-
-    private static String hint(String g) {
-        switch (Scanner.groupRank(g)) {
-            case 0: return "Làm máy mượt hơn, bật lại được bất cứ lúc nào";
-            case 1: return "Ứng dụng của hãng ít khi cần, an toàn để tắt";
-            case 2: return "Tự bạn quyết định. Chưa tick sẵn. Ứng dụng bảo mật nên giữ";
-            default: return "Cân nhắc kỹ, chưa tick sẵn";
-        }
     }
 
     private void updateBanner() {
         Context c = getContext();
-        if (Prefs.autoActive(c)) {
-            banner.setText("Chế độ TỰ ĐỘNG: tick mục cần xử lý rồi bấm Áp dụng. Có thể hoàn tác ở mục Hoàn tác.");
-        } else if (Prefs.mode(c) == Prefs.AUTO) {
-            banner.setText("Chế độ tự động chưa sẵn sàng (xem các bước ở Cài đặt). Tạm thời bấm Làm từng bước để xử lý bằng tay.");
-        } else {
-            banner.setText("Chế độ HƯỚNG DẪN: tick mục cần xử lý, bấm Làm từng bước. Ứng dụng mở đúng trang cài đặt, bạn chỉ cần bấm Tắt rồi quay lại.");
-        }
+        banner.setText(L.s(Prefs.autoActive(c) ? "b_auto" : Prefs.mode(c) == Prefs.AUTO ? "b_wait" : "b_guided"));
     }
 
     boolean inGuide() { return guide != null; }
@@ -138,7 +124,7 @@ public class PageSuggest extends LinearLayout implements Page {
     }
 
     private void updateButton() {
-        apply.setText((Prefs.autoActive(getContext()) ? "Áp dụng (" : "Làm từng bước (") + checkedCount() + ")");
+        apply.setText(L.s(Prefs.autoActive(getContext()) ? "apply" : "stepwise") + " (" + checkedCount() + ")");
     }
 
     private void onApply() {
@@ -152,19 +138,18 @@ public class PageSuggest extends LinearLayout implements Page {
             else if (s.kind == Suggestion.RESTRICT) res++;
             else anim++;
         }
-        if (sel.isEmpty()) { Toast.makeText(c, "Chưa chọn mục nào", Toast.LENGTH_SHORT).show(); return; }
+        if (sel.isEmpty()) { Toast.makeText(c, L.s("pick_first"), Toast.LENGTH_SHORT).show(); return; }
         if (!Prefs.autoActive(c)) {
             startGuide(sel);
             return;
         }
-        String msg = "Sẽ thực hiện:\n• Vô hiệu hóa: " + dis + " ứng dụng\n• Hạn chế chạy nền: " + res + " ứng dụng\n• Giảm hiệu ứng: " + (anim > 0 ? "có" : "không")
-                + "\n\nKhông xóa dữ liệu. Có thể hoàn tác trong mục Hoàn tác.";
-        new AlertDialog.Builder(c).setTitle("Xác nhận").setMessage(msg)
-                .setNegativeButton("Hủy", null)
-                .setPositiveButton("Áp dụng", (d, w) -> {
-                    status.setText("Đang áp dụng...");
-                    Actions.applyAsync(c, sel, (ok, fail) -> {
-                        Toast.makeText(c, "Xong: " + ok + " thành công, " + fail + " lỗi", Toast.LENGTH_LONG).show();
+        String msg = L.s("confirm_t", dis, res, L.s(anim > 0 ? "yes" : "no"));
+        new AlertDialog.Builder(c).setTitle(L.s("confirm")).setMessage(msg)
+                .setNegativeButton(L.s("cancel"), null)
+                .setPositiveButton(L.s("apply"), (d, w) -> {
+                    Busy b = Busy.show((MainActivity) c, L.s("p_apply", 0, sel.size()));
+                    Actions.applyAsync(c, sel, (i, name) -> b.step(L.s("p_apply", i, sel.size()), name, i, sel.size()), (ok, fail) -> {
+                        b.done(L.s("r_ok", ok), fail > 0 ? L.s("r_fail", fail) : "");
                         loading = false;
                         refresh();
                     });
@@ -194,7 +179,7 @@ public class PageSuggest extends LinearLayout implements Page {
                 int st = getContext().getPackageManager().getApplicationEnabledSetting(s.pkg);
                 res = (st == PackageManager.COMPONENT_ENABLED_STATE_DISABLED
                         || st == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER)
-                        ? "Đã tắt: " + s.label : "Chưa tắt: " + s.label + " (máy có thể không cho tắt)";
+                        ? L.s("disabled_ok", s.label) : L.s("disabled_no", s.label);
             } catch (Exception e) { res = ""; }
         }
         if (!res.isEmpty()) Toast.makeText(getContext(), res, Toast.LENGTH_SHORT).show();
@@ -203,26 +188,20 @@ public class PageSuggest extends LinearLayout implements Page {
     }
 
     private String stepText(Suggestion s) {
-        if (s.kind == Suggestion.DISABLE) {
-            return "Cách làm:\n1. Bấm 'Mở trang ứng dụng'.\n2. Bấm nút 'Tắt' (hoặc 'Vô hiệu hóa').\n3. Chọn 'Tắt ứng dụng' hoặc OK.\n4. Bấm Quay lại để về đây.\n\nNếu nút Tắt bị mờ, máy không cho tắt app này. Chọn 'Bỏ qua'.";
-        }
-        if (s.kind == Suggestion.RESTRICT) {
-            return "Cách làm:\n1. Bấm 'Mở trang ứng dụng'.\n2. Chọn 'Pin' (hoặc 'Sử dụng pin').\n3. Chọn 'Hạn chế' hoặc 'Không cho chạy nền'.\n4. Bấm Quay lại để về đây.\n\nKhông cần app này nữa? Bấm 'Bỏ qua' rồi dùng nút 'Gỡ' ở danh sách.";
-        }
-        return "Cách làm:\n1. Bấm 'Mở cài đặt'. Nếu chưa có Tùy chọn nhà phát triển, vào Giới thiệu điện thoại, bấm 7 lần 'Số bản dựng'.\n2. Trong Tùy chọn nhà phát triển, tìm 3 mục: Tỷ lệ hoạt ảnh cửa sổ, Tỷ lệ hoạt ảnh chuyển tiếp, Tỷ lệ thời lượng Animator.\n3. Đặt cả 3 mục thành 0.5x.\n4. Bấm Quay lại để về đây.";
+        return L.s(s.kind == Suggestion.DISABLE ? "how_disable" : s.kind == Suggestion.RESTRICT ? "how_restrict" : "how_anim");
     }
 
     private void showGuideStep() {
         Context c = getContext();
         if (guide == null) return;
-        if (guideIdx >= guide.size()) { endGuide("Đã đi hết danh sách"); return; }
+        if (guideIdx >= guide.size()) { endGuide(L.s("all_done")); return; }
         Suggestion s = guide.get(guideIdx);
-        String head = "Mục " + (guideIdx + 1) + "/" + guide.size() + ": " + s.label + "\n" + s.why + "\n\n";
-        new AlertDialog.Builder(c).setTitle("Làm từng bước").setCancelable(false)
+        String head = s.label + "\n" + s.why + "\n\n";
+        new AlertDialog.Builder(c).setTitle(L.s("item", guideIdx + 1, guide.size())).setCancelable(false)
                 .setMessage(head + stepText(s))
-                .setPositiveButton(s.kind == Suggestion.ANIM ? "Mở cài đặt" : "Mở trang ứng dụng", (d, w) -> openGuideTarget(s))
-                .setNeutralButton("Bỏ qua", (d, w) -> { guideIdx++; showGuideStep(); })
-                .setNegativeButton("Dừng", (d, w) -> endGuide("Đã dừng"))
+                .setPositiveButton(s.kind == Suggestion.ANIM ? L.s("open_set") : L.s("open_app"), (d, w) -> openGuideTarget(s))
+                .setNeutralButton(L.s("skip"), (d, w) -> { guideIdx++; showGuideStep(); })
+                .setNegativeButton(L.s("stop"), (d, w) -> endGuide(L.s("done")))
                 .show();
     }
 
@@ -237,7 +216,7 @@ public class PageSuggest extends LinearLayout implements Page {
             }
             guideOpened = true;
         } catch (Exception e) {
-            Toast.makeText(c, "Không mở được trang này, chuyển mục kế tiếp", Toast.LENGTH_SHORT).show();
+            Toast.makeText(c, L.s("cant_open"), Toast.LENGTH_SHORT).show();
             guideIdx++;
             showGuideStep();
         }
@@ -248,7 +227,7 @@ public class PageSuggest extends LinearLayout implements Page {
         try {
             c.startActivity(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + s.pkg)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (Exception e) {
-            Toast.makeText(c, "Không mở được màn hình gỡ", Toast.LENGTH_SHORT).show();
+            Toast.makeText(c, L.s("cant_open"), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -283,7 +262,7 @@ public class PageSuggest extends LinearLayout implements Page {
             col.addView(Ui.text(c, "", 15, true, Skin.cur.ink));
             col.addView(Ui.text(c, "", 12, false, Skin.cur.muted));
             row.addView(col, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            Button del = Ui.button(c, "Gỡ", null);
+            Button del = Ui.button(c, L.s("remove"), null);
             row.addView(del, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             return new RecyclerView.ViewHolder(row) { };
         }
