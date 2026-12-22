@@ -69,7 +69,7 @@ def pref(key, val, kind="string"):
     """Sửa một thiết lập đã lưu khi ứng dụng đang tắt."""
     f = f"{PREF}/nhetenh.xml"
     if kind == "string":
-        sh(f"sed -i '/name=\"{key}\"/d' {f}; sed -i 's#</map>#<string name=\"{key}\">{val}</string></map>#' {f}")
+        sh(f"sed -i 's#<string name=\"{key}\">[^<]*</string>##' {f}; sed -i 's#</map>#<string name=\"{key}\">{val}</string></map>#' {f}")
     else:
         sh(f"sed -i 's/name=\"{key}\" value=\"[0-9]*\"/name=\"{key}\" value=\"{val}\"/' {f}")
 
