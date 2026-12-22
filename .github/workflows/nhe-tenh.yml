@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
 
 jobs:
   mobile:
@@ -78,11 +78,10 @@ jobs:
         with: { name: anh-pc, path: anh }
 
   phat-hanh:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Chỉ phát hành khi chủ kho bấm Actions > Nhẹ Tênh > Run workflow. Đó là bước duyệt.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: [mobile, pc]
     runs-on: ubuntu-latest
-    # Đặt "Required reviewers" cho môi trường này: mỗi bản phải có người bấm duyệt
-    environment: phat-hanh
     permissions:
       contents: write
     steps:

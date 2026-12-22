@@ -25,6 +25,6 @@ Lần mở đầu, ứng dụng hỏi bạn có đồng ý tự gửi báo lỗi
 ## Dành cho người phát triển
 - `mobile/` ứng dụng Android, Java thuần. `pc/` ứng dụng Windows, PowerShell và WPF.
 - `thu-log/` mã Google Apps Script nhận báo lỗi. `TU-SUA-LOI.md` quy trình tự sửa lỗi.
-- Tăng `VERSION` rồi đẩy lên `main` là phát hành bản mới.
+- Phát hành: tăng `VERSION`, sửa `GHI-CHU.txt`, đẩy lên `main`, rồi bấm Actions > Nhẹ Tênh > Run workflow.
 
 Chế độ tự động trên Android dùng [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (giấy phép MIT).

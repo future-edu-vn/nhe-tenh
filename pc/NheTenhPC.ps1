@@ -85,25 +85,25 @@ function The([string]$body, [string]$nen = "", [string]$le = "0,0,0,14") {
 }
 
 # ---------- Số liệu ----------
-$S = @{ ram = 0; ramGB = ""; trong = 0; diaPt = 0; khoiDong = 0; may = "" }
+$SoLieu = @{ ram = 0; ramGB = ""; trong = 0; diaPt = 0; khoiDong = 0; may = "" }
 function Read-SoLieu {
   try {
     $os = Get-CimInstance Win32_OperatingSystem
-    $S.ram = [int](100 - 100 * $os.FreePhysicalMemory / $os.TotalVisibleMemorySize)
-    $S.ramGB = "{0:N1} GB" -f ($os.TotalVisibleMemorySize / 1MB)
-    $S.may = $os.Caption -replace 'Microsoft ', ''
+    $SoLieu.ram = [int](100 - 100 * $os.FreePhysicalMemory / $os.TotalVisibleMemorySize)
+    $SoLieu.ramGB = "{0:N1} GB" -f ($os.TotalVisibleMemorySize / 1MB)
+    $SoLieu.may = $os.Caption -replace 'Microsoft ', ''
     $d = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
-    $S.trong = [math]::Round($d.FreeSpace / 1GB, 1)
-    $S.diaPt = [int](100 - 100 * $d.FreeSpace / $d.Size)
+    $SoLieu.trong = [math]::Round($d.FreeSpace / 1GB, 1)
+    $SoLieu.diaPt = [int](100 - 100 * $d.FreeSpace / $d.Size)
   } catch { Write-Loi "so-lieu" $_ }
 }
 $Items = New-Object 'System.Collections.ObjectModel.ObservableCollection[NtItem]'
 $script:CsvFile = ""
 $script:BanMoi = ""
 function KetLuan {
-  if ($S.diaPt -ge 90) { "Ổ C sắp đầy, nên dọn ngay" }
-  elseif ($S.ram -ge 80) { "Máy đang nặng, RAM gần đầy" }
-  elseif ($S.diaPt -ge 75) { "Máy ổn, ổ C nên dọn bớt" }
+  if ($SoLieu.diaPt -ge 90) { "Ổ C sắp đầy, nên dọn ngay" }
+  elseif ($SoLieu.ram -ge 80) { "Máy đang nặng, RAM gần đầy" }
+  elseif ($SoLieu.diaPt -ge 75) { "Máy ổn, ổ C nên dọn bớt" }
   else { "Máy đang ổn" }
 }
 function TenNutQuet { if ($Items.Count) { "Xem $($Items.Count) mục đã quét" } else { "Quét máy" } }
@@ -112,40 +112,40 @@ function TenNutQuet { if ($Items.Count) { "Xem $($Items.Count) mục đã quét"
 function Home-Xaml {
   $k = Skin
   $quet = TenNutQuet
-  $mauRam = if ($S.ram -ge 80) { $k.bao } else { $k.tot }
-  $mauDia = if ($S.diaPt -ge 85) { $k.bao } else { $k.tot }
+  $mauRam = if ($SoLieu.ram -ge 80) { $k.bao } else { $k.tot }
+  $mauDia = if ($SoLieu.diaPt -ge 85) { $k.bao } else { $k.tot }
   $moi = if ($script:BanMoi) { The ((Txt "Có bản mới $($script:BanMoi)" 16 -Dam) + (Nut "bCapNhat" "Cập nhật và mở lại")) $k.nhat } else { "" }
   $body = switch ([math]::Max(0, [int]$Cfg.giaoDien)) {
     1 {
-      (Txt (KetLuan) 36 -Dam -le "0,10,0,6") + (Txt "RAM đang dùng $($S.ram)%. Ổ C còn trống $($S.trong) GB." 19 -le "0,0,0,18") +
+      (Txt (KetLuan) 36 -Dam -le "0,10,0,6") + (Txt "RAM đang dùng $($SoLieu.ram)%. Ổ C còn trống $($SoLieu.trong) GB." 19 -le "0,0,0,18") +
       (Nut "bQuet" $quet "chinh" 96 26) + (Nut "bHoanTac" "Bật lại như cũ" "vien" 66 19 "0,14,0,0") + (Nut "bCaiDat" "Cài đặt" "vien" 66 19 "0,14,0,0")
     }
     2 {
-      $goc = 270 * $S.ram / 100; $rad = ($goc + 135) * [math]::PI / 180
+      $goc = 270 * $SoLieu.ram / 100; $rad = ($goc + 135) * [math]::PI / 180
       $x = [math]::Round(150 + 120 * [math]::Cos($rad), 1).ToString([Globalization.CultureInfo]::InvariantCulture); $y = [math]::Round(150 + 120 * [math]::Sin($rad), 1).ToString([Globalization.CultureInfo]::InvariantCulture)
       $lon = if ($goc -gt 180) { 1 } else { 0 }
       "<Grid><Grid.ColumnDefinitions><ColumnDefinition Width=""340""/><ColumnDefinition/></Grid.ColumnDefinitions>
       <Grid Width=""300"" Height=""262"" HorizontalAlignment=""Left"">
         <Path Stroke=""$($k.nhat)"" StrokeThickness=""18"" StrokeStartLineCap=""Round"" StrokeEndLineCap=""Round"" Data=""M65.1,234.9 A120,120 0 1 1 234.9,234.9""/>
         <Path Stroke=""$($k.chinh)"" StrokeThickness=""18"" StrokeStartLineCap=""Round"" StrokeEndLineCap=""Round"" Data=""M65.1,234.9 A120,120 0 $lon 1 $x,$y""/>
-        <StackPanel VerticalAlignment=""Center"">$(Txt "RAM đang dùng" 15 $k.phu -can Center)$(Txt "$($S.ram)%" 58 -Dam -can Center)</StackPanel></Grid>
-      <StackPanel Grid.Column=""1"" VerticalAlignment=""Center"">$(Txt (KetLuan) 25 -Dam)$(Txt "$($S.trong) GB còn trống ở ổ C" 17 $k.phu -le "0,8,0,4")$(Txt $S.may 15 $k.phu -le "0,0,0,8")$(Nut "bQuet" $quet "chinh" 60 19)$(Nut "bHoanTac" "Hoàn tác")$(Nut "bCaiDat" "Cài đặt")</StackPanel></Grid>"
+        <StackPanel VerticalAlignment=""Center"">$(Txt "RAM đang dùng" 15 $k.phu -can Center)$(Txt "$($SoLieu.ram)%" 58 -Dam -can Center)</StackPanel></Grid>
+      <StackPanel Grid.Column=""1"" VerticalAlignment=""Center"">$(Txt (KetLuan) 25 -Dam)$(Txt "$($SoLieu.trong) GB còn trống ở ổ C" 17 $k.phu -le "0,8,0,4")$(Txt $SoLieu.may 15 $k.phu -le "0,0,0,8")$(Nut "bQuet" $quet "chinh" 60 19)$(Nut "bHoanTac" "Hoàn tác")$(Nut "bCaiDat" "Cài đặt")</StackPanel></Grid>"
     }
     3 {
       $bb = { param($t) "<Border Background=""$($k.the)"" CornerRadius=""18"" Padding=""18,13"" Margin=""0,0,0,10"" HorizontalAlignment=""Left"" MaxWidth=""620"">$(Txt $t 17)</Border>" }
-      (& $bb "Chào bạn! Mình vừa xem qua máy tính này.") + (& $bb "RAM đang dùng $($S.ram)%, ổ C còn trống $($S.trong) GB. $(KetLuan).") +
+      (& $bb "Chào bạn! Mình vừa xem qua máy tính này.") + (& $bb "RAM đang dùng $($SoLieu.ram)%, ổ C còn trống $($SoLieu.trong) GB. $(KetLuan).") +
       (& $bb $(if ($Items.Count) { "Mình tìm được $($Items.Count) mục, bạn xem thử nhé?" } else { "Mình quét thử nhé? Quét chỉ xem, không thay đổi gì." })) +
       "<StackPanel MaxWidth=""520"" HorizontalAlignment=""Left"" Width=""520"" Margin=""0,14,0,0"">" + (Nut "bQuet" $(if ($Items.Count) { "Ừ, cho mình xem" } else { "Ừ, quét đi" }) "chinh" 58 18) + (Nut "bHoanTac" "Bật lại thứ đã tắt") + (Nut "bCaiDat" "Cài đặt") + "</StackPanel>"
     }
     4 {
       $khoi = { param($l, $v, $c, $col) "<Border Grid.Column=""$col"" Background=""$c"" CornerRadius=""24"" Padding=""22,18"" Margin=""0,0,14,14""><StackPanel>$(Txt $l 15 -Dam)$(Txt $v 40 -Dam)</StackPanel></Border>" }
       (The ((Txt (KetLuan) 32 -Dam) + (Txt "Quét chỉ xem, không thay đổi gì. Bạn tick rồi mới dọn." 16 -le "0,4,0,6") + (Nut "bQuet" $quet "chinh" 60 19)) "#FF7A59" "0,0,14,14") +
-      "<Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>" + (& $khoi "RAM đang dùng" "$($S.ram)%" "#FFD166" 0) + (& $khoi "Ổ C còn trống" "$($S.trong) GB" "#9BE3C4" 1) + "</Grid>" +
+      "<Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>" + (& $khoi "RAM đang dùng" "$($SoLieu.ram)%" "#FFD166" 0) + (& $khoi "Ổ C còn trống" "$($SoLieu.trong) GB" "#9BE3C4" 1) + "</Grid>" +
       "<StackPanel Margin=""0,0,14,0"">" + (Nut "bHoanTac" "Bật lại thứ đã tắt") + (Nut "bCaiDat" "Cài đặt" "vien") + "</StackPanel>"
     }
     default {
       $dong = { param($l, $v, $m) "<DockPanel Margin=""0,8""><TextBlock DockPanel.Dock=""Right"" Text=""$(X $v)"" FontSize=""16"" FontWeight=""Bold"" Foreground=""$m""/>$(Txt $l 16)</DockPanel><Border Height=""1"" Background=""$($k.nhat)""/>" }
-      (The ((Txt "Kết quả khám · $($S.may)" 14 $k.phu) + (Txt (KetLuan) 30 -Dam -le "0,2,0,8") + (& $dong "Bộ nhớ RAM ($($S.ramGB))" "Đang dùng $($S.ram)%" $mauRam) + (& $dong "Ổ C" "Còn trống $($S.trong) GB" $mauDia))) +
+      (The ((Txt "Kết quả khám · $($SoLieu.may)" 14 $k.phu) + (Txt (KetLuan) 30 -Dam -le "0,2,0,8") + (& $dong "Bộ nhớ RAM ($($SoLieu.ramGB))" "Đang dùng $($SoLieu.ram)%" $mauRam) + (& $dong "Ổ C" "Còn trống $($SoLieu.trong) GB" $mauDia))) +
       (The ((Txt "Đơn đề xuất" 18 -Dam) + (Txt $(if ($Items.Count) { "Đã tìm thấy $($Items.Count) mục, chờ bạn duyệt." } else { "Quét tệp rác, ứng dụng ít dùng và thứ tự khởi động. Quét chỉ xem, không thay đổi gì." }) 15 $k.phu -le "0,4,0,4") + (Nut "bQuet" $quet "chinh" 58 18))) +
       "<StackPanel Orientation=""Horizontal"">" + (Nut "bHoanTac" "Hoàn tác" -le "0,0,10,0") + (Nut "bCaiDat" "Cài đặt" -le "0") + "</StackPanel>"
     }
@@ -314,12 +314,12 @@ function Start-Don {
   $rows = @(Import-Csv $script:CsvFile -Encoding UTF8)
   foreach ($r in $rows) { $r.Duyet = if ($ids[$r.Id]) { "X" } else { "" } }
   $rows | Export-Csv $script:CsvFile -NoTypeInformation -Encoding UTF8
-  $truoc = $S.trong
+  $truoc = $SoLieu.trong
   Start-Viec "Đang dọn" "don.ps1" "-File `"$($script:CsvFile)`"" {
     Read-SoLieu
     $f = Get-ChildItem (Join-Path $Root "sao-luu") -Filter "da-lam-*.csv" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     $loi = @(if ($f) { Import-Csv $f.FullName -Encoding UTF8 | Where-Object { $_.KetQua -match "CHUA|TU CHOI|BO QUA" } })
-    $m = "Đã dọn xong. Ổ C: $truoc GB → $($S.trong) GB còn trống."
+    $m = "Đã dọn xong. Ổ C: $truoc GB → $($SoLieu.trong) GB còn trống."
     if ($loi.Count) { $m += "`n`n$($loi.Count) mục chưa làm được: " + (($loi | ForEach-Object { $_.Muc }) -join ", ") }
     [void][Windows.MessageBox]::Show($m + "`n`nNên khởi động lại máy để có tác dụng đầy đủ.", "Nhẹ Tênh PC")
     $Items.Clear(); Show-Trang "home"
@@ -338,6 +338,7 @@ if ($SelfTest) {
   New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
   $Cfg.guiLoi = $true
   Read-SoLieu
+  if ($SoLieu.ram -le 0 -or $SoLieu.trong -le 0) { throw "Khong doc duoc RAM hoac o C" }
   foreach ($n in 1..14) { $i = New-Object NtItem; $i.Id = "$n"; $i.Ten = "Mục thử $n"; $i.MoTa = "Mô tả thử"; $i.MB = 120 * $n; $i.DungLuong = "$(120 * $n) MB"; $i.Nhom = if ($n -lt 7) { "Tệp rác an toàn" } else { "Ứng dụng đã cài (gỡ)" }; $i.Chon = $n -lt 7; $i.add_PropertyChanged({ Update-Tong }); $Items.Add($i) }
   $W.ShowInTaskbar = $false; $W.Show()
   foreach ($s in 0..4) {

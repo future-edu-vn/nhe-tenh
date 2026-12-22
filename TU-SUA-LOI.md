@@ -9,5 +9,5 @@ Dành cho tác vụ định kỳ của Claude. Nguồn vào là tab `TongHop` c�
    - nới danh sách bảo vệ (`Protected.java`, `ProtectedAppRx`, `PathAllowed`), đổi mục tick sẵn, thêm gói vào `rules.json`;
    - sửa phần cập nhật, khóa ký, GitHub Actions, phần thu log hoặc phần đồng ý gửi log.
 4. Sửa ít nhất có thể trên một nhánh, mở pull request, chờ GitHub Actions chạy đạt rồi mới gộp vào `main`.
-5. Muốn phát hành: tăng số cuối trong `mobile/VERSION` hoặc `pc/VERSION`, viết `GHI-CHU.txt` một câu dễ hiểu. GitHub Actions tự build, ký và phát hành; ứng dụng của người dùng tự nhận bản mới.
-6. Ghi lại vào Sheet: Trạng thái `Đã sửa X.Y.Z`, cột Ghi chú sửa nêu nguyên nhân.
+5. Muốn phát hành: tăng số cuối trong `mobile/VERSION` hoặc `pc/VERSION`, viết `GHI-CHU.txt` một câu dễ hiểu. Báo chủ dự án duyệt. Chủ dự án bấm Actions > Nhẹ Tênh > Run workflow, GitHub tự build, ký và phát hành; ứng dụng của người dùng tự nhận bản mới. Claude không tự bấm bước này.
+6. Ghi lại vào Sheet: Trạng thái `Đã sửa X.Y.Z` (X.Y.Z là số bản sẽ chứa bản sửa), cột Ghi chú sửa nêu nguyên nhân.
