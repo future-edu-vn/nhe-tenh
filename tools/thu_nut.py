@@ -27,7 +27,8 @@ def texts(ns):
 def tap(label):
     for _ in range(6):
         ns = nodes()
-        for n in ns:
+        # Chữ ngắn nhất chứa nhãn là nút, không phải câu mô tả
+        for n in sorted(ns, key=lambda n: len(n.get("text") or "")):
             if label in (n.get("text") or ""):
                 a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds")))
                 if d - b > 8:
