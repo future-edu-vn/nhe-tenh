@@ -18,4 +18,6 @@ timeout 60 adb shell monkey -p vn.nhetenh -c android.intent.category.LAUNCHER --
 timeout 30 adb logcat -d > anh/logcat.txt
 test -s anh/logcat.txt
 if grep -A20 "FATAL EXCEPTION" anh/logcat.txt | grep -q "vn.nhetenh"; then grep -A30 "FATAL EXCEPTION" anh/logcat.txt; exit 1; fi
+echo "--- Cuối phần bấm ngẫu nhiên"; tail -8 anh/monkey.txt
+if grep -E "ANR in vn.nhetenh|NOT RESPONDING: vn.nhetenh" anh/logcat.txt anh/monkey.txt; then exit 1; fi
 echo "Mo duoc 5 giao dien, khong vang"
