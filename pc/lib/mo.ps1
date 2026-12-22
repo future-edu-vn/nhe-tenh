@@ -4,7 +4,8 @@ param([switch]$GoBo, [switch]$ChiCai)
 $Nguon = Split-Path -Parent $PSScriptRoot
 $Dich = Join-Path $env:ProgramFiles "NheTenhPC"
 $Reg = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\NheTenhPC"
-$Tat = @((Join-Path ([Environment]::GetFolderPath("CommonDesktopDirectory")) "Nhẹ Tênh PC.lnk"), (Join-Path ([Environment]::GetFolderPath("CommonPrograms")) "Nhẹ Tênh PC.lnk"))
+# Tên không dấu: máy Windows tiếng Anh không tạo được lối tắt có dấu
+$Tat = @((Join-Path ([Environment]::GetFolderPath("CommonDesktopDirectory")) "Nhe Tenh PC.lnk"), (Join-Path ([Environment]::GetFolderPath("CommonPrograms")) "Nhe Tenh PC.lnk"))
 $PS = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
 
 if ($GoBo) {

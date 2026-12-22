@@ -25,17 +25,18 @@ def texts(ns):
 
 
 def tap(label):
-    for _ in range(6):
+    for _ in range(12):
         ns = nodes()
         # Chữ ngắn nhất chứa nhãn là nút, không phải câu mô tả
         for n in sorted(ns, key=lambda n: len(n.get("text") or "")):
             if label.lower() in (n.get("text") or "").lower():
                 a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds")))
-                if d - b > 8:
+                if d - b > 16:
                     sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
                     time.sleep(2.5)
                     return
-        sh("input swipe 500 1300 500 700 250")
+        w, h = map(int, re.search(r"(\d+)x(\d+)", sh("wm size")).groups())
+        sh(f"input swipe {w // 2} {h * 7 // 10} {w // 2} {h * 4 // 10} 300")
         time.sleep(1)
     print("Đang thấy:", texts(ns)); raise SystemExit(f"Không tìm thấy nút: {label}")
 
