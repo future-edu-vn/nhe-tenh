@@ -29,7 +29,7 @@ def tap(label):
         ns = nodes()
         # Chữ ngắn nhất chứa nhãn là nút, không phải câu mô tả
         for n in sorted(ns, key=lambda n: len(n.get("text") or "")):
-            if label in (n.get("text") or ""):
+            if label.lower() in (n.get("text") or "").lower():
                 a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds")))
                 if d - b > 8:
                     sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
