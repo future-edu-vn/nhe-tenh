@@ -1,0 +1,30 @@
+# Nhẹ Tênh
+
+Giúp điện thoại Android và máy tính Windows cũ chạy nhẹ hơn. Miễn phí, tiếng Việt, không quảng cáo.
+
+| | Nhẹ Tênh Mobile | Nhẹ Tênh PC |
+|---|---|---|
+| Chạy trên | Android 7 trở lên | Windows 10, 11 |
+| Tải về | Tệp `NheTenh.apk` ở mục [Releases](../../releases) | Tệp `NheTenhPC.zip`, giải nén rồi mở `Nhe Tenh PC.bat` |
+| Làm được | Tắt ứng dụng rác của hãng, hạn chế ứng dụng ít dùng, giảm hiệu ứng | Dọn tệp rác, tắt tự khởi động, gỡ ứng dụng ít dùng |
+
+Cả hai bản có 5 giao diện để chọn: Phiếu khám, Chữ to, Đồng hồ xe, Trò chuyện, Khối màu.
+
+## Nguyên tắc
+- Quét chỉ xem. Chỉ xử lý những mục bạn đã tick và xác nhận.
+- Có danh sách bảo vệ cho thành phần hệ thống.
+- Hoàn tác được: ứng dụng Android đã tắt; mục tự khởi động, tác vụ, ngủ đông trên PC. **Không** hoàn tác được: tệp đã xóa và ứng dụng đã gỡ.
+
+## Quyền riêng tư
+Lần mở đầu, ứng dụng hỏi bạn có đồng ý tự gửi báo lỗi không, và đổi lại được trong Cài đặt.
+- **Có gửi:** nội dung lỗi, vị trí lỗi trong mã, đời máy (bản Mobile), phiên bản hệ điều hành và ứng dụng.
+- **Không gửi:** danh sách ứng dụng, tài khoản, tên máy, tên người dùng, đường dẫn tệp, vị trí.
+
+Ứng dụng kết nối GitHub để kiểm tra bản mới. Có thể tắt tự cập nhật trong Cài đặt.
+
+## Dành cho người phát triển
+- `mobile/` ứng dụng Android, Java thuần. `pc/` ứng dụng Windows, PowerShell và WPF.
+- `thu-log/` mã Google Apps Script nhận báo lỗi. `TU-SUA-LOI.md` quy trình tự sửa lỗi.
+- Tăng `VERSION` rồi đẩy lên `main` là phát hành bản mới.
+
+Chế độ tự động trên Android dùng [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (giấy phép MIT).

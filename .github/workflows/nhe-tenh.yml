@@ -1,0 +1,95 @@
+name: Nhẹ Tênh
+on:
+  push:
+    branches: [main]
+    paths: ["mobile/**", "pc/**", "tools/**", ".github/workflows/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Lấy khóa ký
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          B64: ${{ secrets.NT_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$B64" ]; then echo "$B64" | base64 -d > "$RUNNER_TEMP/nt.jks"; echo "NT_KEYSTORE=$RUNNER_TEMP/nt.jks" >> "$GITHUB_ENV"; fi
+      - name: Build
+        working-directory: mobile
+        env:
+          NT_KEYSTORE_PASS: ${{ secrets.NT_KEYSTORE_PASS }}
+        run: bash ./gradlew assembleRelease --no-daemon --console=plain
+      - run: cp mobile/app/build/outputs/apk/release/app-release.apk NheTenh.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: mobile, path: NheTenh.apk }
+      - name: Bật máy ảo
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Mở thử trên Android 10
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          arch: x86_64
+          script: bash tools/thu-mobile.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: anh-mobile, path: anh/ }
+
+  pc:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run: { shell: powershell }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vẽ thử 5 giao diện
+        run: |
+          powershell -NoProfile -STA -ExecutionPolicy Bypass -File pc\NheTenhPC.ps1 -SelfTest -OutDir "$PWD\anh"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if (@(Get-ChildItem anh -Filter *.png).Count -ne 35) { Write-Error "Thieu anh"; exit 1 }
+      - name: Quét thử và xem trước (không xóa gì)
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File pc\lib\quet.ps1
+          $csv = Get-ChildItem pc\ketqua -Recurse -Filter danh-sach-duyet.csv | Select-Object -First 1
+          if (-not $csv) { Write-Error "Khong co danh sach"; exit 1 }
+          powershell -NoProfile -ExecutionPolicy Bypass -File pc\lib\don.ps1 -DryRun -File $csv.FullName
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Đóng gói
+        run: |
+          Remove-Item pc\ketqua, pc\log, pc\sao-luu, pc\du-lieu -Recurse -Force -ErrorAction SilentlyContinue
+          Compress-Archive pc\* NheTenhPC.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: pc, path: NheTenhPC.zip }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: anh-pc, path: anh }
+
+  phat-hanh:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [mobile, pc]
+    runs-on: ubuntu-latest
+    # Đặt "Required reviewers" cho môi trường này: mỗi bản phải có người bấm duyệt
+    environment: phat-hanh
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: ra }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          CO_KHOA: ${{ secrets.NT_KEYSTORE_B64 != '' }}
+        run: python3 tools/phat_hanh.py

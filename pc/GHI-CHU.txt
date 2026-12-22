@@ -1,0 +1,1 @@
+Bản đầu tiên: 5 giao diện để chọn, hai chế độ, tự cập nhật, tự gửi báo lỗi khi được đồng ý.

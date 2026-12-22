@@ -1,0 +1,308 @@
+{
+ "version": 1,
+ "_ghi_chu": "tier 1 = nên tắt (chọn sẵn). tier 2 = cân nhắc (không chọn sẵn). Chỉ vô hiệu hóa, hoàn tác được.",
+ "rules": [
+  {
+   "pkg": "com.facebook.appmanager",
+   "brands": [
+    "*"
+   ],
+   "tier": 1,
+   "why": "Facebook cài sẵn, chạy nền"
+  },
+  {
+   "pkg": "com.facebook.services",
+   "brands": [
+    "*"
+   ],
+   "tier": 1,
+   "why": "Facebook cài sẵn, chạy nền"
+  },
+  {
+   "pkg": "com.facebook.system",
+   "brands": [
+    "*"
+   ],
+   "tier": 1,
+   "why": "Facebook cài sẵn, chạy nền"
+  },
+  {
+   "pkg": "com.netflix.partner.activation",
+   "brands": [
+    "*"
+   ],
+   "tier": 1,
+   "why": "Netflix cài sẵn, chạy nền"
+  },
+  {
+   "pkg": "com.heytap.pictorial",
+   "brands": [
+    "oppo",
+    "realme",
+    "oneplus"
+   ],
+   "tier": 1,
+   "why": "Màn hình khóa tự đổi hình, quảng cáo"
+  },
+  {
+   "pkg": "com.nearme.statistics.rom",
+   "brands": [
+    "oppo",
+    "realme",
+    "oneplus"
+   ],
+   "tier": 1,
+   "why": "Thu thập thống kê hệ thống"
+  },
+  {
+   "pkg": "com.heytap.browser",
+   "brands": [
+    "oppo",
+    "realme",
+    "oneplus"
+   ],
+   "tier": 2,
+   "why": "Trình duyệt mặc định của hãng"
+  },
+  {
+   "pkg": "com.heytap.music",
+   "brands": [
+    "oppo",
+    "realme",
+    "oneplus"
+   ],
+   "tier": 2,
+   "why": "Ứng dụng nghe nhạc của hãng"
+  },
+  {
+   "pkg": "com.heytap.cloud",
+   "brands": [
+    "oppo",
+    "realme",
+    "oneplus"
+   ],
+   "tier": 2,
+   "why": "Lưu trữ đám mây của hãng, giữ nếu đang sao lưu"
+  },
+  {
+   "pkg": "com.heytap.market",
+   "brands": [
+    "oppo",
+    "realme",
+    "oneplus"
+   ],
+   "tier": 2,
+   "why": "Kho ứng dụng của hãng"
+  },
+  {
+   "pkg": "com.nearme.gamecenter",
+   "brands": [
+    "oppo",
+    "realme",
+    "oneplus"
+   ],
+   "tier": 2,
+   "why": "Trung tâm game của hãng"
+  },
+  {
+   "pkg": "com.miui.analytics",
+   "brands": [
+    "xiaomi",
+    "redmi",
+    "poco"
+   ],
+   "tier": 1,
+   "why": "Thu thập phân tích sử dụng"
+  },
+  {
+   "pkg": "com.miui.bugreport",
+   "brands": [
+    "xiaomi",
+    "redmi",
+    "poco"
+   ],
+   "tier": 1,
+   "why": "Báo cáo lỗi tự động"
+  },
+  {
+   "pkg": "com.xiaomi.mipicks",
+   "brands": [
+    "xiaomi",
+    "redmi",
+    "poco"
+   ],
+   "tier": 2,
+   "why": "GetApps, kho ứng dụng gợi ý"
+  },
+  {
+   "pkg": "com.miui.msa.global",
+   "brands": [
+    "xiaomi",
+    "redmi",
+    "poco"
+   ],
+   "tier": 2,
+   "why": "Dịch vụ quảng cáo hệ thống"
+  },
+  {
+   "pkg": "com.samsung.android.app.tips",
+   "brands": [
+    "samsung"
+   ],
+   "tier": 1,
+   "why": "Mẹo sử dụng"
+  },
+  {
+   "pkg": "com.samsung.android.game.gamehome",
+   "brands": [
+    "samsung"
+   ],
+   "tier": 2,
+   "why": "Game Launcher"
+  },
+  {
+   "pkg": "com.samsung.android.bixby.agent",
+   "brands": [
+    "samsung"
+   ],
+   "tier": 2,
+   "why": "Trợ lý Bixby"
+  },
+  {
+   "pkg": "com.samsung.android.arzone",
+   "brands": [
+    "samsung"
+   ],
+   "tier": 2,
+   "why": "AR Zone"
+  },
+  {
+   "pkg": "com.google.android.videos",
+   "brands": [
+    "*"
+   ],
+   "tier": 2,
+   "why": "Ứng dụng xem phim Google, ít dùng"
+  },
+  {
+   "pkg": "com.mi.globalbrowser",
+   "brands": [
+    "xiaomi",
+    "redmi",
+    "poco"
+   ],
+   "tier": 2,
+   "why": "Trình duyệt Mi, có quảng cáo"
+  },
+  {
+   "pkg": "com.miui.player",
+   "brands": [
+    "xiaomi",
+    "redmi",
+    "poco"
+   ],
+   "tier": 2,
+   "why": "Ứng dụng nghe nhạc Mi"
+  },
+  {
+   "pkg": "com.miui.videoplayer",
+   "brands": [
+    "xiaomi",
+    "redmi",
+    "poco"
+   ],
+   "tier": 2,
+   "why": "Ứng dụng xem video Mi"
+  },
+  {
+   "pkg": "com.miui.yellowpage",
+   "brands": [
+    "xiaomi",
+    "redmi",
+    "poco"
+   ],
+   "tier": 2,
+   "why": "Trang vàng, gợi ý số điện thoại"
+  },
+  {
+   "pkg": "com.miui.hybrid",
+   "brands": [
+    "xiaomi",
+    "redmi",
+    "poco"
+   ],
+   "tier": 2,
+   "why": "Ứng dụng nhanh (quick apps)"
+  },
+  {
+   "pkg": "com.xiaomi.glgm",
+   "brands": [
+    "xiaomi",
+    "redmi",
+    "poco"
+   ],
+   "tier": 2,
+   "why": "Game Center của hãng"
+  },
+  {
+   "pkg": "com.heytap.themestore",
+   "brands": [
+    "oppo",
+    "realme",
+    "oneplus"
+   ],
+   "tier": 2,
+   "why": "Cửa hàng giao diện của hãng"
+  },
+  {
+   "pkg": "com.coloros.assistantscreen",
+   "brands": [
+    "oppo",
+    "realme",
+    "oneplus"
+   ],
+   "tier": 2,
+   "why": "Màn hình trợ lý vuốt phải"
+  },
+  {
+   "pkg": "com.vivo.browser",
+   "brands": [
+    "vivo"
+   ],
+   "tier": 2,
+   "why": "Trình duyệt của hãng"
+  },
+  {
+   "pkg": "com.vivo.game",
+   "brands": [
+    "vivo"
+   ],
+   "tier": 2,
+   "why": "Trung tâm game của hãng"
+  },
+  {
+   "pkg": "com.bbk.appstore",
+   "brands": [
+    "vivo"
+   ],
+   "tier": 2,
+   "why": "Kho ứng dụng của hãng"
+  },
+  {
+   "pkg": "com.samsung.android.app.spage",
+   "brands": [
+    "samsung"
+   ],
+   "tier": 2,
+   "why": "Samsung Free / Bixby Home"
+  },
+  {
+   "pkg": "com.samsung.android.visionintelligence",
+   "brands": [
+    "samsung"
+   ],
+   "tier": 2,
+   "why": "Bixby Vision"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+def verName = rootProject.file('VERSION').text.trim()
+def p = verName.tokenize('.')*.toInteger()
+def verCode = p[0] * 10000 + p[1] * 100 + p[2]
+def ksFile = System.getenv('NT_KEYSTORE')
+
+android {
+    namespace 'vn.nhetenh'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'vn.nhetenh'
+        minSdk 24
+        targetSdk 34
+        versionCode verCode
+        versionName verName
+    }
+
+    buildFeatures {
+        aidl true
+        buildConfig true
+    }
+
+    signingConfigs {
+        if (ksFile) {
+            phathanh {
+                storeFile file(ksFile)
+                storePassword System.getenv('NT_KEYSTORE_PASS')
+                keyAlias 'nhetenh'
+                keyPassword System.getenv('NT_KEYSTORE_PASS')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Khong co khoa rieng thi ky khoa debug: chi de thu, khong duoc phat hanh
+            signingConfig ksFile ? signingConfigs.phathanh : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        encoding = 'UTF-8'
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+}
