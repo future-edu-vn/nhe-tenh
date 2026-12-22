@@ -1,5 +1,17 @@
 {
   "logUrl": "https://script.google.com/macros/s/AKfycbxE-2qDVas6eu8iHTlyFi0ml-pt7n71eAmn0CQh4GcvZh9jgRSWpcyicfT5fb5f5EBoyg/exec",
-  "mobile": { "version": "0.0.0", "code": 0, "url": "", "sha256": "", "notes": "" },
-  "pc": { "version": "0.0.0", "url": "", "sha256": "", "notes": "" }
+  "mobile": {
+    "version": "0.3.0",
+    "code": 300,
+    "url": "https://github.com/future-edu-vn/nhe-tenh/releases/download/mobile-v0.3.0/NheTenh.apk",
+    "sha256": "c162b81ba6405553bcc1fb896a501b2c20373a38ad1df989cf928fac7928cb50",
+    "notes": "Bản phát hành đầu tiên: 5 giao diện để chọn, có hướng dẫn từng bước, tự cập nhật."
+  },
+  "pc": {
+    "version": "1.1.0",
+    "url": "https://github.com/future-edu-vn/nhe-tenh/releases/download/pc-v1.1.0/NheTenhPC.zip",
+    "sha256": "abc35c8a3894c4ee561e35f080dc65ab4fb9ccfd2e6e6932059670dcec4b224f",
+    "notes": "Bản phát hành đầu tiên: 5 giao diện để chọn, có hướng dẫn từng bước, tự cập nhật.",
+    "sig": "JnO8h8OwzyNpB7he/gB6lXW7JH8/RjsYFn7y/z0YllSfT8pTyvfpB0TYg9ItK2CHrwI8NAwVb9ls7nJwLgF9SYCCnCWH47Rp2/Q3XbXn58UDJCsGaSAQT3TkVcVxb2rVFnEU1AX3p97YEdsVBb320wVu01EcjGdB4LOr+ZiLAgqpk8O4bBzBnCuW1ITBRFxyfHSgTv0csW6EmMWl0BXtErv6gWyZRPCyiPOCC2vDxzgjBuGQPpszNxz17DceAAJIP/muNt5UNHdDo0RF7z1hWcv7xZrqSQXIrvLVyrRDTygWT/hCXLGxoV3UZ3wE/b8/zxrIP6INAw+2h2BTQ3hL6FTPbEcsxo5hKqleGe/QNJ6JmrGecYRTTw+wQgU9e6BgPVf5cNJo7Mg9PybtvB2wWIjIba2MJq8WotxrJQHvGfeTuos/AWmX0u63lrTZdtm3AiIodyWKLGynwE8IkOOcqKbFiar+P6OJ0Jm7pih4Dj/ny4PMgvCWvYVnUddt3nSMbnY8ZI4YVmgFbEsUJ/UqqHXtozWK1Qs9XSb7AHg2lBerGZ+sy8m7pODAcDj8LARwu7iKCC1AS/nLNH5o/5lQeA8+SgFIjsFeJ2MZbqboQpgncSmchw0KdkKxyAj1BQs4s8azTnfXSdPkoWi8E9L3NAbY8JbisNdKjqRzf0G54tQ="
+  }
 }
