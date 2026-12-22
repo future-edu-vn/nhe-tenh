@@ -30,7 +30,7 @@ if ($Nguon -ne $Dich) {
   $sh = New-Object -ComObject WScript.Shell
   foreach ($t in $Tat) { $l = $sh.CreateShortcut($t); $l.TargetPath = Join-Path $Dich "Nhe Tenh PC.bat"; $l.WorkingDirectory = $Dich; $l.IconLocation = Join-Path $Dich "icon.ico"; $l.WindowStyle = 7; $l.Save() }
   if (-not (Test-Path $Reg)) { New-Item $Reg -Force | Out-Null }
-  @{ DisplayName = "Nhẹ Tênh PC"; Publisher = "Sơn (github.com/future-edu-vn)"; DisplayIcon = "$Dich\icon.ico"; InstallLocation = $Dich; URLInfoAbout = "https://github.com/future-edu-vn/nhe-tenh"; UninstallString = "`"$PS`" -NoProfile -ExecutionPolicy Bypass -File `"$Dich\lib\mo.ps1`" -GoBo" }.GetEnumerator() | ForEach-Object { Set-ItemProperty $Reg -Name $_.Key -Value $_.Value }
+  @{ DisplayName = "Nhẹ Tênh PC"; Publisher = "Đặng Ngọc Sơn"; DisplayIcon = "$Dich\icon.ico"; InstallLocation = $Dich; URLInfoAbout = "https://github.com/future-edu-vn/nhe-tenh"; UninstallString = "`"$PS`" -NoProfile -ExecutionPolicy Bypass -File `"$Dich\lib\mo.ps1`" -GoBo" }.GetEnumerator() | ForEach-Object { Set-ItemProperty $Reg -Name $_.Key -Value $_.Value }
 }
 $dang = (Get-Content (Join-Path $Dich "VERSION") -TotalCount 1).Trim()
 Set-ItemProperty $Reg -Name DisplayVersion -Value $dang -ErrorAction SilentlyContinue

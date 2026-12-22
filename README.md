@@ -25,7 +25,7 @@ Lần mở đầu, ứng dụng hỏi bạn có đồng ý tự gửi báo lỗi
 Ứng dụng kết nối GitHub để kiểm tra bản mới. Có thể tắt tự cập nhật trong Cài đặt.
 
 ## Nhà phát triển
-Nhẹ Tênh do **Sơn**, nhà phát triển cá nhân tại Việt Nam, xây dựng. Logo là ba ngọn núi của chữ Sơn (山). Đây là dự án cá nhân, không thuộc hãng điện thoại, Microsoft hay công ty nào.
+Nhẹ Tênh do **Đặng Ngọc Sơn**, nhà phát triển cá nhân tại Việt Nam, xây dựng. Liên hệ: sondn3105@gmail.com. Logo là ba ngọn núi của chữ Sơn (山). Đây là dự án cá nhân, không thuộc hãng điện thoại, Microsoft hay công ty nào.
 
 Nơi tải chính thức duy nhất là trang [Releases](../../releases) của kho này. Cách nhận biết bản giả: xem [SECURITY.md](SECURITY.md).
 

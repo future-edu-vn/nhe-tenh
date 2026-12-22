@@ -47,11 +47,13 @@ public class AboutPage extends ScrollView implements Page {
         root.addView(c);
 
         c = card("Nhà phát triển");
-        body(c, "Sơn, nhà phát triển cá nhân tại Việt Nam. Logo là ba ngọn núi của chữ Sơn (山).");
+        body(c, "Đặng Ngọc Sơn, nhà phát triển cá nhân tại Việt Nam. Logo là ba ngọn núi của chữ Sơn (山).");
         body(c, "Đây là dự án cá nhân, không thuộc hãng điện thoại hay công ty nào.");
         body(c, "Miễn phí, không quảng cáo, không bán dữ liệu.");
+        body(c, "Email: sondn3105@gmail.com");
+        c.addView(Ui.button(a, "Gửi email góp ý", v -> web("mailto:sondn3105@gmail.com?subject=" + Uri.encode("Góp ý Nhẹ Tênh Mobile " + BuildConfig.VERSION_NAME))));
         c.addView(Ui.button(a, "Trang chính thức", v -> web(HOME)));
-        c.addView(Ui.button(a, "Góp ý, báo lỗi", v -> web(HOME + "/issues")));
+        c.addView(Ui.button(a, "Báo lỗi trên GitHub", v -> web(HOME + "/issues")));
 
         c = card("Nguồn tải chính thức");
         body(c, "github.com/" + Updater.REPO);
@@ -84,6 +86,6 @@ public class AboutPage extends ScrollView implements Page {
 
     private void web(String u) {
         try { a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
-        catch (Exception e) { Toast.makeText(a, u, Toast.LENGTH_LONG).show(); }
+        catch (Exception e) { Toast.makeText(a, u.startsWith("mailto:") ? "sondn3105@gmail.com" : u, Toast.LENGTH_LONG).show(); }
     }
 }

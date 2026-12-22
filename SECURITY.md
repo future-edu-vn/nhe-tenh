@@ -7,4 +7,4 @@
 - Bản PC: bản cập nhật chỉ được cài khi đúng chữ ký của cùng khóa đó. Mã SHA-256 của từng tệp nằm trong ghi chú phát hành.
 
 ## Báo lỗ hổng
-Vào tab **Security > Report a vulnerability** để báo riêng. Xin đừng đăng công khai trước khi có bản sửa.
+Vào tab **Security > Report a vulnerability** để báo riêng, hoặc gửi email tới sondn3105@gmail.com. Xin đừng đăng công khai trước khi có bản sửa.

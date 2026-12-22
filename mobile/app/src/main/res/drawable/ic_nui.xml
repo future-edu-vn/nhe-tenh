@@ -1,8 +1,11 @@
-<!-- Logo Nhẹ Tênh: ba ngọn núi của chữ Sơn, nổi trên một dải mây -->
+<!-- Logo Nhẹ Tênh: ba ngọn núi của chữ Sơn trên một dải mây. Thu 0.84 để không bị cắt khi máy dùng biểu tượng tròn -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#8CC9BF" android:pathData="M26,67 C31,62 33,49 38,49 C42,49 43.5,57 46,62 C40,63 32,64 26,67Z" />
-    <path android:fillColor="#8CC9BF" android:pathData="M82,67 C77,62 75,49 70,49 C66,49 64.5,57 62,62 C68,63 76,64 82,67Z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M38,67 C46,58 48,31 54,31 C60,31 62,58 70,67 C60,63 48,63 38,67Z" />
-    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:pathData="M27,76 C38,68 47,71 54,74 C62,77.5 71,78 81,72" />
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.84" android:scaleY="0.84">
+        <path android:fillColor="#8CC9BF" android:pathData="M20,74 L36,50 Q39,46 42,50 L58,74 Z" />
+        <path android:fillColor="#8CC9BF" android:pathData="M50,74 L66,50 Q69,46 72,50 L88,74 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M30,74 L50,34 Q54,27 58,34 L78,74 Z" />
+        <path android:fillColor="@color/ic_bg" android:pathData="M18,74 Q36,62 54,69 T90,66 L90,92 L18,92 Z" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="3.5" android:strokeLineCap="round" android:pathData="M24,78 Q40,69 54,75 T84,73" />
+    </group>
 </vector>
