@@ -10,7 +10,7 @@ Giúp điện thoại Android và máy tính Windows cũ chạy nhẹ hơn. Mi�
 | Tải về | Tệp `NheTenh.apk` ở mục [Releases](../../releases) | Tệp `NheTenhPC.zip`, giải nén rồi mở `Nhe Tenh PC.bat` |
 | Làm được | Tắt ứng dụng rác của hãng, hạn chế ứng dụng ít dùng, giảm hiệu ứng | Dọn tệp rác, tắt tự khởi động, gỡ ứng dụng ít dùng |
 
-Cả hai bản có 5 giao diện để chọn: Phiếu khám, Chữ to, Đồng hồ xe, Trò chuyện, Khối màu.
+Cả hai bản có 5 giao diện để chọn: Phiếu khám, Chữ to, Đồng hồ xe, Trò chuyện, Khối màu; và 13 ngôn ngữ, tự theo ngôn ngữ của máy.
 
 ## Nguyên tắc
 - Quét chỉ xem. Chỉ xử lý những mục bạn đã tick và xác nhận.

@@ -410,6 +410,18 @@ if ($SelfTest) {
     Set-Ngu $n[0]; Set-Khung
     foreach ($s in 0..4) { $Cfg.giaoDien = $s; foreach ($t in "home", "list", "settings", "about") { Show-Trang $t; if ($s -eq 0 -or $t -eq "home") { Ve "nn-$($n[0])-$($s + 1)-$t" } else { $W.Dispatcher.Invoke([action] {}, [Windows.Threading.DispatcherPriority]::ApplicationIdle) }; $c = Soi "$($n[0]) $s $t"; if ($s -eq 0 -and $t -eq "home") { Write-Host "$($n[0]): $($c.Count) cau" } } }
   }
+  # Bấm thật: Cài đặt > Ngôn ngữ > chọn, rồi theo Windows, rồi mở lại từ tệp đã lưu
+  function Bam([string]$n) { $e = El $n; if (-not $e) { throw "Khong thay nut $n" }; $e.RaiseEvent((New-Object Windows.RoutedEventArgs ([Windows.Controls.Primitives.ButtonBase]::ClickEvent))) }
+  $may = (Get-UICulture).TwoLetterISOLanguageName
+  foreach ($m in "de", "ar", "") {
+    Show-Trang "settings"; Bam "bNgu"; Bam "bNgu_$m"
+    $mong = if ($m) { $m } else { $may }
+    $luu = (Get-Content $CfgFile -Raw -Encoding UTF8 | ConvertFrom-Json).ngonNgu
+    if ($MaNgu -ne $mong -or $env:NT_LANG -ne $mong -or $luu -ne $m -or $script:Trang -ne "home" -or $BVe.Content -ne (L "home") -or $Items.Count) { throw "Doi ngon ngu khong dung: '$m' -> $MaNgu, luu '$luu', trang $($script:Trang)" }
+    if (($W.FlowDirection -eq "RightToLeft") -ne ($m -eq "ar")) { throw "Sai huong chu: $m" }
+    Write-Host "Bam doi ngon ngu '$mong': dat"
+  }
+  Remove-Item $CfgFile
   $W.Close()
   Write-Host "Tu kiem tra xong: 45 trang tieng Viet, 13 ngon ngu"
   exit 0
