@@ -56,18 +56,23 @@ jobs:
       run: { shell: powershell }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Vẽ thử 5 giao diện
+      - name: Vẽ thử 5 giao diện và 13 ngôn ngữ
         run: |
           powershell -NoProfile -STA -ExecutionPolicy Bypass -File pc\NheTenhPC.ps1 -SelfTest -OutDir "$PWD\anh"
           if ($LASTEXITCODE -ne 0) { exit 1 }
-          if (@(Get-ChildItem anh -Filter *.png).Count -ne 40) { Write-Error "Thieu anh"; exit 1 }
+          if (@(Get-ChildItem anh -Filter pc-*.png).Count -ne 45) { Write-Error "Thieu anh"; exit 1 }
       - name: Thử chữ ký, cài đặt và gỡ cài đặt
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\thu-pc.ps1
       - name: Quét thử và xem trước (không xóa gì)
         run: |
+          $env:NT_LANG = "ja"   # bước quét phải ghi đúng ngôn ngữ đang chọn
           powershell -NoProfile -ExecutionPolicy Bypass -File pc\lib\quet.ps1
           $csv = Get-ChildItem pc\ketqua -Recurse -Filter danh-sach-duyet.csv | Select-Object -First 1
           if (-not $csv) { Write-Error "Khong co danh sach"; exit 1 }
+          $dich = (Get-Content pc\lib\nn-ja.txt -Encoding UTF8 | Where-Object { $_ -like "e_name=*" }).Substring(7)
+          $ds = Import-Csv $csv.FullName -Encoding UTF8
+          if (@($ds | Where-Object { $_.Muc -eq $dich }).Count -ne 1) { Write-Error "Danh sach quet sai ngon ngu"; exit 1 }
+          $ds | Group-Object Loai | ForEach-Object { "$($_.Name): $($_.Count)" }
           powershell -NoProfile -ExecutionPolicy Bypass -File pc\lib\don.ps1 -DryRun -File $csv.FullName
           if ($LASTEXITCODE -ne 0) { exit 1 }
       - name: Đóng gói

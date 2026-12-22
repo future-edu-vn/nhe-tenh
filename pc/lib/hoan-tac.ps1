@@ -3,9 +3,11 @@ param([string]$File)
 . (Join-Path $PSScriptRoot "common.ps1")
 if (-not (Test-Admin)) { exit 1 }
 $rows = @(Import-Csv -LiteralPath $File -Encoding UTF8)
+$cho = @($rows | Where-Object { $_.HoanTac -eq 'CHO' }).Count; $dem = 0
 foreach ($r in $rows) {
   if ($r.HoanTac -ne 'CHO') { continue }
-  Step "Đang bật lại: $($r.Muc)"
+  $dem++
+  Step ((L "p_undo" $dem $cho) + ": " + (Ten-Muc $r))
   $done = $true
   switch ([string]$r.Loai) {
     "TAT_KHOI_DONG" {

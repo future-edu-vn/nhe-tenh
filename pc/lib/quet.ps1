@@ -14,7 +14,7 @@ function Row([string]$duyet, [string]$loai, [string]$nhom, [string]$muc, $mb, [s
 $rep = New-Object System.Collections.ArrayList
 function Say([string]$t) { [void]$rep.Add($t); Write-Host $t }
 
-Step "1/6 Xem ổ đĩa và RAM"
+Step ("1/6 " + (L "q1"))
 $vol = Get-Volume -DriveLetter C
 $os = Get-CimInstance Win32_OperatingSystem
 Say ("May: $PC | Windows: $($os.Caption) $($os.Version) | Nguoi dung: $env:USERNAME")
@@ -24,39 +24,39 @@ Say ("Khoi dong lan cuoi: $($os.LastBootUpTime)  (so ngay chay lien tuc: $([math
 $phys = Get-PhysicalDisk | Select-Object -First 1
 Say ("O cung: $($phys.FriendlyName) $($phys.MediaType) $($phys.HealthStatus)")
 
-Step "2/6 Tìm tệp rác"
+Step ("2/6 " + (L "q2"))
 $safe = @(
-  @($env:TEMP, "Tệp tạm của bạn"), @("C:\Windows\Temp", "Tệp tạm của Windows"), @("C:\Windows\Logs", "Nhật ký Windows"),
-  @("C:\Windows\LiveKernelReports", "Tệp ghi lỗi Windows"), @("C:\Windows\Minidump", "Tệp ghi lỗi Windows"),
-  @("C:\ProgramData\Microsoft\Windows\WER", "Báo cáo lỗi Windows"), @("$env:LOCALAPPDATA\Microsoft\Windows\WER", "Báo cáo lỗi Windows"),
-  @("$env:LOCALAPPDATA\CrashDumps", "Tệp ghi lỗi ứng dụng"),
-  @("C:\Windows\ServiceProfiles\NetworkService\AppData\Local\Microsoft\Windows\DeliveryOptimization\Cache", "Bộ đệm chia sẻ cập nhật"),
-  @("C:\Windows\SoftwareDistribution\Download", "Bộ cài Windows Update cũ"),
-  @("$env:LOCALAPPDATA\pip\Cache", "Bộ đệm pip"), @("$env:LOCALAPPDATA\npm-cache", "Bộ đệm npm")
+  @($env:TEMP, (L "f_tmp")), @("C:\Windows\Temp", (L "f_wtmp")), @("C:\Windows\Logs", (L "f_log")),
+  @("C:\Windows\LiveKernelReports", (L "f_dump")), @("C:\Windows\Minidump", (L "f_dump")),
+  @("C:\ProgramData\Microsoft\Windows\WER", (L "f_wer")), @("$env:LOCALAPPDATA\Microsoft\Windows\WER", (L "f_wer")),
+  @("$env:LOCALAPPDATA\CrashDumps", (L "f_adump")),
+  @("C:\Windows\ServiceProfiles\NetworkService\AppData\Local\Microsoft\Windows\DeliveryOptimization\Cache", (L "f_do")),
+  @("C:\Windows\SoftwareDistribution\Download", (L "f_wu")),
+  @("$env:LOCALAPPDATA\pip\Cache", (L "f_cache" "pip")), @("$env:LOCALAPPDATA\npm-cache", (L "f_cache" "npm"))
 )
-foreach ($s in $safe) { $sz = DirSize $s[0]; if ($sz -ge 1MB) { Row "X" "XOA_NOI_DUNG" "RAC AN TOAN" $s[1] (MB $sz) "Máy tự tạo lại khi cần" $s[0] "" } }
+foreach ($s in $safe) { $sz = DirSize $s[0]; if ($sz -ge 1MB) { Row "X" "XOA_NOI_DUNG" "RAC AN TOAN" $s[1] (MB $sz) (L "d_auto") $s[0] "" } }
 $brow = @("$env:LOCALAPPDATA\Google\Chrome\User Data", "$env:LOCALAPPDATA\Microsoft\Edge\User Data", "$env:LOCALAPPDATA\CocCoc\Browser\User Data", "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\User Data")
 foreach ($b in $brow) {
   foreach ($d in (Get-ChildItem -LiteralPath $b -Directory -Recurse -Depth 3 -Force | Where-Object { @("Cache", "Code Cache", "GPUCache") -contains $_.Name })) {
     $sz = DirSize $d.FullName
-    if ($sz -ge 5MB) { Row "X" "XOA_NOI_DUNG" "RAC AN TOAN" "Bộ đệm trình duyệt" (MB $sz) "Không mất đăng nhập, lịch sử" $d.FullName "" }
+    if ($sz -ge 5MB) { Row "X" "XOA_NOI_DUNG" "RAC AN TOAN" (L "f_web") (MB $sz) (L "d_web") $d.FullName "" }
   }
 }
 $th = (Get-ChildItem "$env:LOCALAPPDATA\Microsoft\Windows\Explorer" -Filter "thumbcache_*.db" -Force | Measure-Object -Property Length -Sum).Sum
-if ($th -ge 5MB) { Row "X" "XOA_THUMBCACHE" "RAC AN TOAN" "Ảnh thu nhỏ của thư mục" (MB $th) "Máy tự tạo lại" "$env:LOCALAPPDATA\Microsoft\Windows\Explorer" "" }
+if ($th -ge 5MB) { Row "X" "XOA_THUMBCACHE" "RAC AN TOAN" (L "f_thumb") (MB $th) (L "d_auto") "$env:LOCALAPPDATA\Microsoft\Windows\Explorer" "" }
 
-Step "3/6 Tìm dữ liệu cần cân nhắc"
+Step ("3/6 " + (L "q3"))
 $review = New-Object System.Collections.ArrayList
-foreach ($c in (Get-ChildItem "$env:USERPROFILE\.cache" -Directory -Force)) { [void]$review.Add(@($c.FullName, "Bộ đệm công cụ: $($c.Name)", "Tải lại được nhưng mất thời gian")) }
-[void]$review.Add(@("$env:USERPROFILE\.gradle\caches", "Gradle cache", "Lập trình Android sẽ phải tải lại"))
-[void]$review.Add(@("$env:USERPROFILE\.lmstudio", "Mô hình AI của LM Studio", "Xóa là mất các mô hình đã tải"))
-[void]$review.Add(@("$env:USERPROFILE\.android\cache", "Android SDK cache", "Tải lại được"))
+foreach ($c in (Get-ChildItem "$env:USERPROFILE\.cache" -Directory -Force)) { [void]$review.Add(@($c.FullName, (L "f_cache" $c.Name), (L "d_slow"))) }
+[void]$review.Add(@("$env:USERPROFILE\.gradle\caches", (L "f_cache" "Gradle"), (L "d_slow")))
+[void]$review.Add(@("$env:USERPROFILE\.lmstudio", (L "f_ai" "LM Studio"), (L "d_ai")))
+[void]$review.Add(@("$env:USERPROFILE\.android\cache", (L "f_cache" "Android SDK"), (L "d_re")))
 foreach ($b in @("$env:LOCALAPPDATA\Google\Chrome\User Data", "$env:LOCALAPPDATA\Microsoft\Edge\User Data", "$env:LOCALAPPDATA\CocCoc\Browser\User Data")) {
-  [void]$review.Add(@((Join-Path $b "OptGuideOnDeviceModel"), "Mô hình AI trong trình duyệt", "Trình duyệt tự tải lại nếu cần"))
+  [void]$review.Add(@((Join-Path $b "OptGuideOnDeviceModel"), (L "f_ai" (Split-Path (Split-Path $b) -Leaf)), (L "d_auto")))
 }
 foreach ($d in (Get-ChildItem "$env:LOCALAPPDATA" -Directory -Force | Where-Object { $_.Name -match '(?i)updater$' })) {
   if (Get-ChildItem $d.FullName -Filter *.exe -Recurse -Depth 1 -Force -ErrorAction SilentlyContinue | Where-Object { $_.Length -gt 50MB }) {
-    [void]$review.Add(@($d.FullName, "Bộ cài đã tải: $($d.Name)", "Bộ cài cũ, xóa được"))
+    [void]$review.Add(@($d.FullName, (L "f_inst" $d.Name), (L "d_inst")))
   }
 }
 foreach ($r in $review) {
@@ -64,7 +64,7 @@ foreach ($r in $review) {
   if ($sz -ge 20MB) { Row "" "XOA_THU_MUC" "CAN XEM" $r[1] (MB $sz) $r[2] $r[0] "" }
 }
 
-Step "4/6 Xem ứng dụng đã cài"
+Step ("4/6 " + (L "q4"))
 $ua = @(Get-UserAssist)
 $sus = '(?i)bright ?(vpn|data)|supportassist|techhub|toolbar|driver ?booster|ccleaner|conduit|opera ?gx|pc ?accelerat|speedup|registry ?clean'
 $apps = Get-Apps $true | Sort-Object SizeMB -Descending
@@ -73,16 +73,16 @@ foreach ($a in $apps) {
   $tok = ($a.Name -split '[^A-Za-z0-9]' | Where-Object { $_.Length -ge 4 } | Select-Object -First 1)
   $last = $null
   if ($tok) { $last = ($ua | Where-Object { $_.LastRun -and $_.App -like "*$tok*" } | Sort-Object LastRun -Descending | Select-Object -First 1).LastRun }
-  $when = if ($last) { "Dùng gần nhất: " + $last.ToString("dd/MM/yyyy") } else { "Không thấy lịch sử dùng" }
-  $flag = if ($a.Name -match $sus) { "Hay chạy ngầm. " } else { "" }
+  $when = if ($last) { L "last" ([int][math]::Floor(((Get-Date) - $last).TotalDays)) } else { L "a_none" }
+  $flag = if ($a.Name -match $sus) { (L "a_bg") + ". " } else { "" }
   Row "" "GO_UNG_DUNG" "UNG DUNG" $a.Name $a.SizeMB ($flag + $when + ". " + $a.Publisher) $a.Name ""
 }
 foreach ($p in (Get-AppxPackage -AllUsers | Where-Object { -not $_.IsFramework -and $_.SignatureKind -ne "System" -and $_.Publisher -notmatch 'Microsoft' -and $_.Name -notmatch '(?i)Microsoft|Windows|NVIDIA|Intel|Realtek|AppUp|Store|Defender' })) {
   $sz = DirSize $p.InstallLocation
-  Row "" "GO_APPX" "UNG DUNG (Store)" $p.Name (MB $sz) ("Ứng dụng Microsoft Store, bản " + $p.Version) $p.Name ""
+  Row "" "GO_APPX" "UNG DUNG (Store)" $p.Name (MB $sz) (L "a_store" $p.Version) $p.Name ""
 }
 
-Step "5/6 Xem ứng dụng tự khởi động"
+Step ("5/6 " + (L "q5"))
 $procs = Get-Process | Group-Object Name | ForEach-Object { [pscustomobject]@{ MB = [math]::Round(($_.Group | Measure-Object -Property WorkingSet64 -Sum).Sum / 1MB); Count = $_.Count; Name = $_.Name } } | Sort-Object MB -Descending
 Say "`nTop 15 tien trinh dung RAM:"
 $procs | Select-Object -First 15 | ForEach-Object { Say ("  {0,6} MB  x{1,-3} {2}" -f $_.MB, $_.Count, $_.Name) }
@@ -100,24 +100,24 @@ foreach ($k in $runKeys) {
     $cmd = [string]$item.GetValue($n)
     $exe = [IO.Path]::GetFileNameWithoutExtension(($cmd -replace '^"?([^"]*?\.exe).*$', '$1'))
     $ram = ($procs | Where-Object { $_.Name -eq $exe } | Select-Object -First 1).MB
-    $note = if ($ram) { "Đang dùng $ram MB RAM. " } else { "" }
-    Row "" "TAT_KHOI_DONG" "KHOI DONG" $n $ram ($note + "Chỉ tắt tự khởi động, ứng dụng vẫn còn") $n $k.Run
+    $note = if ($ram) { (L "s_ram" $ram) + ". " } else { "" }
+    Row "" "TAT_KHOI_DONG" "KHOI DONG" $n $ram ($note + (L "s_only")) $n $k.Run
   }
 }
 foreach ($f in (Get-ChildItem "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Startup", "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup" -Force -Filter *.lnk)) {
   if ($f.Name -match $protStart) { continue }
   $hive = if ($f.FullName -like "$env:ProgramData*") { "HKLM" } else { "HKCU" }
-  Row "" "TAT_KHOI_DONG_FOLDER" "KHOI DONG" $f.BaseName "" "Chỉ tắt tự khởi động" $f.Name $hive
+  Row "" "TAT_KHOI_DONG_FOLDER" "KHOI DONG" $f.BaseName "" (L "s_only") $f.Name $hive
 }
 foreach ($t in (Get-ScheduledTask | Where-Object { $_.TaskPath -notlike "\Microsoft\*" -and $_.State -ne "Disabled" })) {
   $act = ($t.Actions | ForEach-Object { $_.Execute }) -join "; "
-  Row "" "TAT_TAC_VU" "TAC VU DINH KY" $t.TaskName "" ("Chạy: " + $act) $t.TaskName $t.TaskPath
+  Row "" "TAT_TAC_VU" "TAC VU DINH KY" $t.TaskName "" (L "t_run" $act) $t.TaskName $t.TaskPath
 }
 
-Step "6/6 Xem hệ thống và tệp lớn"
+Step ("6/6 " + (L "q6"))
 $hib = Get-Item "C:\hiberfil.sys" -Force
-if ($hib) { Row "" "TAT_HIBERNATE" "HE THONG" "Tắt chế độ ngủ đông" (MB $hib.Length) "Sẽ mất ngủ đông và khởi động nhanh" "powercfg -h off" "" }
-Row "" "TAT_EDGE_NEN" "HE THONG" "Không cho Edge chạy nền" "" "Giảm RAM nếu ít dùng Edge" "Edge policy" ""
+if ($hib) { Row "" "TAT_HIBERNATE" "HE THONG" (L "h_name") (MB $hib.Length) (L "h_d") "powercfg -h off" "" }
+Row "" "TAT_EDGE_NEN" "HE THONG" (L "e_name") "" (L "e_d") "Edge policy" ""
 
 # Bao cao
 Say "`nFile lon (tu 500 MB, chi de tham khao - KHONG tu xoa):"

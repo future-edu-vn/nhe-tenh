@@ -6,6 +6,9 @@ $script:PC = $env:COMPUTERNAME
 $script:Stamp = Get-Date -Format "yyyyMMdd-HHmm"
 New-Item -ItemType Directory -Force -Path (Join-Path $Root "ketqua"), (Join-Path $Root "log"), (Join-Path $Root "sao-luu") | Out-Null
 
+. (Join-Path $PSScriptRoot "ngon-ngu.ps1")
+Set-Ngu $env:NT_LANG
+
 function Test-Admin { ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) }
 function MB($b) { [math]::Round(([double]$b) / 1MB, 0) }
 function FreeGB { [math]::Round((Get-Volume -DriveLetter C).SizeRemaining / 1GB, 2) }

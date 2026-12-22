@@ -52,7 +52,7 @@ $ord = $todo | Sort-Object @{ e = { if ($_.Loai -eq 'GO_UNG_DUNG') { if ($_.Muc 
 foreach ($r in $ord) {
   $id = $r.Id; $loai = [string]$r.Loai; $muc = [string]$r.Muc; $tgt = [string]$r.MucTieu; $phu = [string]$r.Phu
   $dem++
-  Step ("Đang làm {0}/{1}: {2}" -f $dem, $todo.Count, $muc)
+  Step ((L "p_apply" $dem $todo.Count) + ": " + (Ten-Muc $r))
   switch ($loai) {
     "XOA_NOI_DUNG" {
       if (-not (PathAllowed $tgt $true)) { Write-Host "  TU CHOI (duong dan khong nam trong vung an toan): $tgt" -ForegroundColor Red; Rec $id $loai $muc "TU CHOI"; $failed++; break }
@@ -126,7 +126,7 @@ foreach ($r in $ord) {
 }
 if (-not $DryRun -and $wu) { Start-Service wuauserv }
 
-Step "Hoàn tất"
+Step (L "done")
 if ($DryRun) {
   Write-Host "Day la che do xem truoc. Khong co thay doi nao. Neu dong y, chay lai va chon muc THUC HIEN." -ForegroundColor Yellow
 } else {
