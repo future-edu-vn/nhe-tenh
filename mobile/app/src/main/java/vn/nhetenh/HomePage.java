@@ -94,7 +94,7 @@ public class HomePage extends ScrollView implements Page {
     private void spring() { root.addView(new View(a), new LinearLayout.LayoutParams(1, 0, 1f)); }
 
     private String unusedText() {
-        if (!Scanner.hasUsageAccess(a)) return "Chưa có quyền xem, bấm để bật";
+        if (!Scanner.hasUsageAccess(a)) return "Bấm để bật tính năng này";
         return Stats.unused < 0 ? "Đang đếm..." : Stats.unused + " app từ 14 ngày chưa mở";
     }
 
@@ -119,7 +119,8 @@ public class HomePage extends ScrollView implements Page {
         if (Stats.junk > 0) item(d, String.valueOf(n++), "Tắt " + Stats.junk + " ứng dụng rác của hãng");
         if (Stats.anim) item(d, String.valueOf(n++), "Giảm hiệu ứng để mở app nhanh hơn");
         if (Stats.scanned() && n == 1) d.addView(Ui.text(a, Stats.taskText(), 15, false, k.muted));
-        item(d, "+", "App lâu không dùng: " + unusedText());
+        if (Scanner.hasUsageAccess(a)) item(d, "+", "App lâu không dùng: " + unusedText());
+        else d.addView(Ui.button(a, "Bật tìm app lâu không dùng", go(MainActivity.SETTINGS)));
         d.addView(Ui.primary(a, "Xem và xử lý", go(MainActivity.OPT)));
         root.addView(d);
     }

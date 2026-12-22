@@ -53,6 +53,8 @@ def start():
     sh(f"am start -W -n {P}/.MainActivity"); time.sleep(4)
 
 
+for k in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
+    sh(f"settings put global {k} 1")   # để có việc 'Giảm hiệu ứng' trong danh sách
 sh(f"pm clear {P}"); start()
 expect("Chọn giao diện bạn thích"); tap("Chọn giao diện này")
 expect("Bạn muốn làm theo cách nào?"); tap("Có hướng dẫn")
