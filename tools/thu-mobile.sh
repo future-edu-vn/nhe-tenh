@@ -13,6 +13,9 @@ for i in 0 1 2 3 4; do
   adb shell am start -W -n vn.nhetenh/.MainActivity
   sleep 6; adb exec-out screencap -p > "anh/giao-dien-$((i+1)).png"
 done
-adb shell monkey -p vn.nhetenh --pct-syskeys 0 --throttle 150 -s 7 400 || true
-adb logcat -d > anh/logcat.txt
+# Bấm ngẫu nhiên có thể lạc vào Cài đặt và làm mất kết nối máy ảo, nên giới hạn thời gian
+timeout 60 adb shell monkey -p vn.nhetenh -c android.intent.category.LAUNCHER --pct-syskeys 0 --pct-appswitch 0 --throttle 120 -s 7 250 > anh/monkey.txt 2>&1 || true
+timeout 30 adb logcat -d > anh/logcat.txt
+test -s anh/logcat.txt
 if grep -A20 "FATAL EXCEPTION" anh/logcat.txt | grep -q "vn.nhetenh"; then grep -A30 "FATAL EXCEPTION" anh/logcat.txt; exit 1; fi
+echo "Mo duoc 5 giao dien, khong vang"
