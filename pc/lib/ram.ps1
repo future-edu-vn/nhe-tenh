@@ -16,6 +16,7 @@ $app = @($ds | Where-Object { -not $_.win } | Sort-Object mb -Descending | Selec
 $o = Get-CimInstance Win32_OperatingSystem
 $loai = ""
 try { $loai = [string](Get-Partition -DriveLetter C -ErrorAction Stop | Get-Disk | ForEach-Object { $so = $_.Number; Get-PhysicalDisk | Where-Object { $_.DeviceId -eq "$so" } } | Select-Object -First 1).MediaType } catch {}
+if ($loai -notin "HDD", "SSD") { $loai = "" }   # máy ảo, thẻ nhớ: không rõ loại
 $may = @{ cpu = ([string](Get-CimInstance Win32_Processor | Select-Object -First 1).Name).Trim(); ngay = [int][math]::Floor(((Get-Date) - $o.LastBootUpTime).TotalDays); o = $loai }
 $kq = @{ app = $app; win = [int]($ds | Where-Object { $_.win } | Measure-Object mb -Sum).Sum; may = $may }
 [IO.File]::WriteAllText((Join-Path $Root "du-lieu\ram.json"), ($kq | ConvertTo-Json -Depth 4), [Text.Encoding]::UTF8)

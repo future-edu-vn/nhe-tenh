@@ -295,10 +295,14 @@ $Logo = $null
 try { $Logo = [Windows.Media.Imaging.BitmapFrame]::Create([Uri](Join-Path $Root "icon.png"), "None", "OnLoad"); $W.Icon = $Logo; $W.FindName("logoTren").Source = $Logo } catch { Write-Loi "logo" $_ }
 $script:Job = $null
 
+# Mọi hộp thoại đi qua hai hàm này
+function Bao([string]$m) { [void][Windows.MessageBox]::Show($m, "Nhẹ Tênh PC") }
+function Hoi([string]$m) { [Windows.MessageBox]::Show($m, "Nhẹ Tênh PC", "YesNo", "Question") -eq "Yes" }
+
 function El([string]$n) { [Windows.LogicalTreeHelper]::FindLogicalNode($Khung.Child, $n) }
 function On([string]$n, [scriptblock]$act) {
   $e = El $n
-  if ($e) { $e.Add_Click({ try { & $act } catch { Write-Loi "nut-$n" $_; [void][Windows.MessageBox]::Show((L "err" $_.Exception.Message), "Nhẹ Tênh PC") } }.GetNewClosure()) }
+  if ($e) { $e.Add_Click({ try { & $act } catch { Write-Loi "nut-$n" $_; Bao ((L "err" $_.Exception.Message)) } }.GetNewClosure()) }
 }
 function Show-Trang([string]$t, [string]$chu = "") {
   $script:Trang = $t
@@ -386,11 +390,11 @@ function Read-KhoiDongList {
 function Update-Chinh { $e = El "tong"; if ($e) { $e.Text = L "tw_sum" @($Chinh | Where-Object { $_.Chon -ne $_.Goc }).Count } }
 function Start-Chinh {
   $doi = @($Chinh | Where-Object { $_.Chon -ne $_.Goc })
-  if (-not $doi.Count) { [void][Windows.MessageBox]::Show((L "pick_first"), "Nhẹ Tênh PC"); return }
+  if (-not $doi.Count) { Bao ((L "pick_first")); return }
   $trang = $script:Trang
   $m = (L "tw_ask" $doi.Count) + "`n`n" + (($doi | Select-Object -First 15 | ForEach-Object { $(if ($_.Chon) { "✓ " } else { "✗ " }) + $_.Ten }) -join "`n")
   if ($doi.Count -gt 15) { $m += "`n..." }
-  if ([Windows.MessageBox]::Show($m, "Nhẹ Tênh PC", "YesNo", "Question") -ne "Yes") { return }
+  if (-not (Hoi ($m))) { return }
   Save-YeuCau $doi
   if ($trang -eq "start") { Start-Viec (L "tw_busy") "chinh.ps1" "-Viec KhoiDong" { Read-KhoiDongList; Show-KetQua "start" } }
   else { Start-Viec (L "tw_busy") "chinh.ps1" "-Viec Chinh" { Read-Chinh; Show-KetQua "tweak" } }
@@ -408,13 +412,13 @@ function Show-KetQua([string]$ve) {
   $m = L "r_ok" $k.xong
   if (@($k.loi).Count) { $m += "`n" + (L "r_fail" (@($k.loi) -join ", ")) }
   if ($ve -ne "start") { $m += "`n`n" + (L "restart") }
-  [void][Windows.MessageBox]::Show($m, "Nhẹ Tênh PC")
+  Bao ($m)
 }
 function Show-DiemKhoiPhuc {
   $k = Read-KetQua
   Show-Trang "tools"
-  if ($k -and $k.xong) { [void][Windows.MessageBox]::Show((L "rp_ok"), "Nhẹ Tênh PC") }
-  else { Start-Process (Join-Path $env:SystemRoot "System32\SystemPropertiesProtection.exe"); [void][Windows.MessageBox]::Show((L "rp_no"), "Nhẹ Tênh PC") }
+  if ($k -and $k.xong) { Bao ((L "rp_ok")) }
+  else { Start-Process (Join-Path $env:SystemRoot "System32\SystemPropertiesProtection.exe"); Bao ((L "rp_no")) }
 }
 
 # ---------- App tốn RAM ----------
@@ -430,7 +434,7 @@ function Get-Icon([string]$f) {
 }
 # Chỉ gửi lệnh đóng như bấm dấu X, để app còn hỏi lưu. Không ép tắt.
 function Close-App($a) {
-  if ([Windows.MessageBox]::Show((L "close_ask" $a.ten), "Nhẹ Tênh PC", "YesNo", "Question") -ne "Yes") { return }
+  if (-not (Hoi ((L "close_ask" $a.ten)))) { return }
   foreach ($p in @(Get-Process -Name $a.ma -ErrorAction SilentlyContinue)) { if ($p.MainWindowHandle -ne [IntPtr]::Zero) { [void]$p.CloseMainWindow() } }
   Start-Sleep -Milliseconds 1500
   Start-Ram
@@ -470,14 +474,14 @@ function Import-Quet {
     $Items.Add($i)
   }
 }
-function Start-Quet { Start-Viec (L "busy_scan") "quet.ps1" "" { Import-Quet; if ($Items.Count) { Show-Trang "list" } else { [void][Windows.MessageBox]::Show((L "scan_fail"), "Nhẹ Tênh PC"); Show-Trang "home" } } }
+function Start-Quet { Start-Viec (L "busy_scan") "quet.ps1" "" { Import-Quet; if ($Items.Count) { Show-Trang "list" } else { Bao ((L "scan_fail")); Show-Trang "home" } } }
 function Start-Don {
   $chon = @($Items | Where-Object { $_.Chon })
-  if (-not $chon.Count) { [void][Windows.MessageBox]::Show((L "pick_first"), "Nhẹ Tênh PC"); return }
+  if (-not $chon.Count) { Bao ((L "pick_first")); return }
   $go = @($chon | Where-Object { $_.Go })
   $m = L "ask_clean" $chon.Count
   if ($go.Count) { $m += "`n`n" + (L "ask_remove" $go.Count ((($go | Select-Object -First 8 | ForEach-Object { $_.Ten }) -join ", ") + $(if ($go.Count -gt 8) { ", ..." }))) }
-  if ([Windows.MessageBox]::Show($m, "Nhẹ Tênh PC", "YesNo", "Warning") -ne "Yes") { return }
+  if (-not (Hoi ($m))) { return }
   $ids = @{}; foreach ($c in $chon) { $ids[$c.Id] = 1 }
   $rows = @(Import-Csv $script:CsvFile -Encoding UTF8)
   foreach ($r in $rows) { $r.Duyet = if ($ids[$r.Id]) { "X" } else { "" } }
@@ -489,7 +493,7 @@ function Start-Don {
     $loi = @(if ($f) { Import-Csv $f.FullName -Encoding UTF8 | Where-Object { $_.KetQua -match "CHUA|TU CHOI|BO QUA" } })
     $m = L "res" $truoc $SoLieu.trong
     if ($loi.Count) { $m += "`n`n" + (L "res_fail" $loi.Count (($loi | ForEach-Object { Ten-Muc $_ }) -join ", ")) }
-    [void][Windows.MessageBox]::Show($m + "`n`n" + (L "restart"), "Nhẹ Tênh PC")
+    Bao ($m + "`n`n" + (L "restart"))
     $Items.Clear(); Show-Trang "home"
   }.GetNewClosure()
 }
@@ -552,6 +556,28 @@ if ($SelfTest) {
     if (($W.FlowDirection -eq "RightToLeft") -ne ($m -eq "ar")) { throw "Sai huong chu: $m" }
     Write-Host "Bam doi ngon ngu '$mong': dat"
   }
+  # Bấm thật cả luồng Công cụ: chọn, xác nhận, chạy nền, đọc kết quả, trả lại
+  $script:DaBao = ""
+  function Bao([string]$m) { $script:DaBao = $m }
+  function Hoi([string]$m) { $script:DaBao = $m; $true }
+  function Cho-Viec { if (-not $script:Job) { throw "Khong co viec nen" }; if ($script:Trang -ne "busy") { throw "Khong hien tien trinh" }; if (-not $script:Job.p.WaitForExit(120000)) { throw "Viec nen qua lau" }; $j = $script:Job; $script:Job = $null; & $j.xong }
+  Set-Ngu "vi"; Set-Khung
+  Show-Trang "home"; Bam "bCongCu"; Bam "bTangToc"
+  $an = $Chinh | Where-Object { $_.Id -eq "c_hid" }
+  if ($an.Goc) { throw "Tep an da hien san, khong thu duoc" }
+  $an.Chon = $true
+  if ((El "tong").Text -ne (L "tw_sum" 1)) { throw "Dem sai: $((El "tong").Text)" }
+  Bam "bApDung"; Cho-Viec
+  if ($script:Trang -ne "tweak" -or $script:DaBao -notlike "$(L "r_ok" 1)*" -or -not ($Chinh | Where-Object { $_.Id -eq "c_hid" }).Goc) { throw "Ap dung khong dung: $script:DaBao" }
+  Show-Trang "undo"; Bam "bTraHet"; Cho-Viec
+  Read-Chinh
+  if ($script:DaBao -notlike "$(L "r_ok" 1)*" -or ($Chinh | Where-Object { $_.Id -eq "c_hid" }).Goc) { throw "Tra lai khong dung: $script:DaBao" }
+  Show-Trang "tools"; Bam "bKhoiDong"; if ($script:Trang -ne "start") { throw "Khong mo trang khoi dong" }
+  Bam "bApDung"; if ($script:DaBao -ne (L "pick_first")) { throw "Chua doi gi ma van chay" }
+  Show-Trang "tools"; Bam "bRam"; Cho-Viec
+  if ($script:Trang -ne "ram" -or -not @($script:Ram.app).Count -or -not (El "ic0").Source) { throw "Trang RAM khong dung" }
+  Show-Trang "tweak"; $BVe.RaiseEvent((New-Object Windows.RoutedEventArgs ([Windows.Controls.Primitives.ButtonBase]::ClickEvent))); if ($script:Trang -ne "tools") { throw "Nut ve sai trang" }
+  Write-Host "Bam doi Cong cu: ap dung, tra lai, khoi dong, RAM: dat"
   Remove-Item $CfgFile
   $W.Close()
   Write-Host "Tu kiem tra xong: 65 trang tieng Viet, 13 ngon ngu"
@@ -560,7 +586,7 @@ if ($SelfTest) {
 
 # ---------- Chạy ----------
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-  [void][Windows.MessageBox]::Show((L "need_admin"), "Nhẹ Tênh PC"); exit 1
+  Bao ((L "need_admin")); exit 1
 }
 Read-SoLieu
 $script:Mang = $null
@@ -583,7 +609,7 @@ $T.Add_Tick({
   } catch { Write-Loi "nhip" $_; if (-not $script:Job -and $script:Trang -eq "busy") { Show-Trang "home" } }
 })
 $T.Start()
-$W.Add_Closing({ if ($script:Job) { if ([Windows.MessageBox]::Show((L "closing"), "Nhẹ Tênh PC", "YesNo") -ne "Yes") { $_.Cancel = $true } } })
+$W.Add_Closing({ if ($script:Job) { if (-not (Hoi ((L "closing")))) { $_.Cancel = $true } } })
 Show-Dau
 [void]$W.ShowDialog()
 # Đã tải bản mới và bật tự cập nhật: thay tệp sau khi cửa sổ đóng

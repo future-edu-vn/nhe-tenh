@@ -20,5 +20,5 @@ def soat(ten, d, dau, ma, mau):
 
 M = R / "mobile/app/src/main"
 soat("Mobile", M / "assets/lang", "", "".join(p.read_text(encoding="utf-8") for p in (M / "java").rglob("*.java")), r'L\.s\("([a-z0-9_]+)"')
-soat("PC", R / "pc/lib", "nn-", "".join(p.read_text(encoding="utf-8-sig") for p in (R / "pc").rglob("*.ps1")), r'(?:\bL |\b(?:ma|nhom|mota) = )"([a-z0-9_]+)"')
+soat("PC", R / "pc/lib", "nn-", "".join(p.read_text(encoding="utf-8-sig") for p in (R / "pc").rglob("*.ps1")), r'(?:\bL |(?<!\$)\b(?:ma|nhom|mota) = )"([a-z0-9_]+)"')
 print("\n".join(bad)); sys.exit(bool(bad))

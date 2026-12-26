@@ -2,20 +2,20 @@
 
 # Nhẹ Tênh
 
-Giúp điện thoại Android và máy tính Windows cũ chạy nhẹ hơn. Miễn phí, tiếng Việt, không quảng cáo.
+Giúp điện thoại Android và máy tính Windows cũ chạy nhẹ hơn. Miễn phí, không quảng cáo.
 
 | | Nhẹ Tênh Mobile | Nhẹ Tênh PC |
 |---|---|---|
 | Chạy trên | Android 7 trở lên | Windows 10, 11 |
 | Tải về | Tệp `NheTenh.apk` ở mục [Releases](../../releases) | Tệp `NheTenhPC.zip`, giải nén rồi mở `Nhe Tenh PC.bat` |
-| Làm được | Tắt ứng dụng rác của hãng, hạn chế ứng dụng ít dùng, giảm hiệu ứng | Dọn tệp rác, tắt tự khởi động, gỡ ứng dụng ít dùng |
+| Làm được | Tắt ứng dụng rác của hãng, hạn chế ứng dụng ít dùng, giảm hiệu ứng | Dọn tệp rác, gỡ ứng dụng ít dùng, 35 thiết lập tăng tốc và riêng tư, xem app tốn RAM, quản lý khởi động cùng Windows |
 
 Cả hai bản có 5 giao diện để chọn: Phiếu khám, Chữ to, Đồng hồ xe, Trò chuyện, Khối màu; và 13 ngôn ngữ, tự theo ngôn ngữ của máy.
 
 ## Nguyên tắc
 - Quét chỉ xem. Chỉ xử lý những mục bạn đã tick và xác nhận.
 - Có danh sách bảo vệ cho thành phần hệ thống.
-- Hoàn tác được: ứng dụng Android đã tắt; mục tự khởi động, tác vụ, ngủ đông trên PC. **Không** hoàn tác được: tệp đã xóa và ứng dụng đã gỡ.
+- Hoàn tác được: ứng dụng Android đã tắt; mục tự khởi động, tác vụ, ngủ đông và các thiết lập tăng tốc trên PC (trả về đúng giá trị trước khi đổi). **Không** hoàn tác được: tệp đã xóa và ứng dụng đã gỡ.
 
 ## Quyền riêng tư
 Lần mở đầu, ứng dụng hỏi bạn có đồng ý tự gửi báo lỗi không, và đổi lại được trong Cài đặt.
@@ -37,3 +37,5 @@ Mã nguồn được công khai để ai cũng kiểm chứng được. Tên "Nh
 - Phát hành: tăng `VERSION`, sửa `GHI-CHU.txt`, đẩy lên `main`, rồi bấm Actions > Nhẹ Tênh > Run workflow.
 
 Chế độ tự động trên Android dùng [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (giấy phép MIT).
+
+Trang Công cụ của bản PC tham khảo ý tưởng tính năng từ [optimizerDuck](https://github.com/itsfatduck/optimizerDuck); mã nguồn được viết riêng, không dùng mã của dự án đó.
