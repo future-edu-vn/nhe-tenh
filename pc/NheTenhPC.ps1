@@ -674,7 +674,7 @@ if ($SelfTest) {
         $tuDai = $e.Content -split '\s' | Sort-Object Length -Descending | Select-Object -First 1
         foreach ($thu in @(@($e.Content, $rong), @($tuDai, [double]::PositiveInfinity))) {
           $m = New-Object Windows.Controls.TextBlock; $m.Text = $thu[0]; $m.TextWrapping = "Wrap"; $m.FontSize = $e.FontSize; $m.FontWeight = $e.FontWeight; $m.FontFamily = $e.FontFamily
-          $m.Measure((New-Object Windows.Size ([math]::Max(1, $thu[1])), ([double]::PositiveInfinity)))
+          $m.Measure((New-Object Windows.Size ([math]::Max([double]1, [double]$thu[1])), ([double]::PositiveInfinity)))
           if ($m.DesiredSize.Width -gt $rong + 1 -or $m.DesiredSize.Height -gt $e.ActualHeight - $e.Padding.Top - $e.Padding.Bottom - 3) { $script:LoiVe += "Nut $($e.Name) cat chu '$($e.Content)' (rong $([int]$rong), cao $([int]$e.ActualHeight)): $noi"; break }
         }
       }
