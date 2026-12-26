@@ -307,7 +307,7 @@ function New-Window {
       <Setter Property="Padding" Value="20,8"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Cursor" Value="Hand"/><Setter Property="BorderThickness" Value="2"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
         <Grid><Border x:Name="v" Margin="-4" BorderThickness="2" BorderBrush="Transparent" CornerRadius="{DynamicResource BoVong}"/>
-        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource BoNut}" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></Grid>
+        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource BoNut}" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter.Resources><Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="TextAlignment" Value="Center"/></Style></ContentPresenter.Resources></ContentPresenter></Border></Grid>
         <ControlTemplate.Triggers>
           <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.86"/></Trigger>
           <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.68"/></Trigger>
@@ -661,21 +661,26 @@ if ($SelfTest) {
     if ($o -is [Windows.Controls.Button]) { $o }
     if ($o -is [Windows.DependencyObject]) { foreach ($c in [Windows.LogicalTreeHelper]::GetChildren($o)) { Nut-Trong $c } }
   }
+  $script:LoiVe = @()   # gom hết rồi báo một lần
   function Soi([string]$noi) {
     foreach ($e in @(Nut-Trong $Khung.Child)) {
       # Nút không tràn khung, chữ không bị cắt, đủ lớn để bấm
       $x = $e.TranslatePoint((New-Object Windows.Point 0, 0), $Khung).X; if ($W.FlowDirection -eq "RightToLeft") { $x = [math]::Abs($x) }
-      if ($x -lt -1 -or $x + $e.ActualWidth -gt $Khung.ActualWidth + 1) { throw "Nut $($e.Name) tran khung: $noi" }
-      if ($e.ActualHeight -lt 39) { throw "Nut $($e.Name) qua thap ($($e.ActualHeight)): $noi" }
+      if ($x -lt -1 -or $x + $e.ActualWidth -gt $Khung.ActualWidth + 1) { $script:LoiVe += "Nut $($e.Name) tran khung: $noi" }
+      if ($e.ActualHeight -lt 39) { $script:LoiVe += "Nut $($e.Name) qua thap ($($e.ActualHeight)): $noi" }
       if ($e.Content -is [string]) {
-        $m = New-Object Windows.Controls.TextBlock; $m.Text = $e.Content; $m.FontSize = $e.FontSize; $m.FontWeight = $e.FontWeight; $m.FontFamily = $e.FontFamily
-        $m.Measure((New-Object Windows.Size ([double]::PositiveInfinity), ([double]::PositiveInfinity)))
-        $can = $m.DesiredSize.Width + $e.Padding.Left + $e.Padding.Right + 4
-        if ($can -gt $e.ActualWidth + 1) { throw "Nut $($e.Name) cat chu '$($e.Content)' (can $([int]$can), co $([int]$e.ActualWidth)): $noi" }
+        # Chữ được xuống dòng, nhưng phải đủ chỗ cho cả các dòng và từ dài nhất
+        $rong = $e.ActualWidth - $e.Padding.Left - $e.Padding.Right - 4
+        $tuDai = $e.Content -split '\s' | Sort-Object Length -Descending | Select-Object -First 1
+        foreach ($thu in @(@($e.Content, $rong), @($tuDai, [double]::PositiveInfinity))) {
+          $m = New-Object Windows.Controls.TextBlock; $m.Text = $thu[0]; $m.TextWrapping = "Wrap"; $m.FontSize = $e.FontSize; $m.FontWeight = $e.FontWeight; $m.FontFamily = $e.FontFamily
+          $m.Measure((New-Object Windows.Size ([math]::Max(1, $thu[1])), ([double]::PositiveInfinity)))
+          if ($m.DesiredSize.Width -gt $rong + 1 -or $m.DesiredSize.Height -gt $e.ActualHeight - $e.Padding.Top - $e.Padding.Bottom - 3) { $script:LoiVe += "Nut $($e.Name) cat chu '$($e.Content)' (rong $([int]$rong), cao $([int]$e.ActualHeight)): $noi"; break }
+        }
       }
     }
     $c = @(Chu $Khung.Child) + @(if ($Menu.Child) { Chu $Menu.Child })
-    foreach ($x in $c) { if ($x -match '\{\d\}' -or $x -cmatch '^[a-z]+_[a-z_]+$') { throw "Chu chua dich o ${noi}: $x" } }
+    foreach ($x in $c) { if ($x -match '\{\d\}' -or $x -cmatch '^[a-z]+_[a-z_]+$') { $script:LoiVe += "Chu chua dich o ${noi}: $x" } }
     $c
   }
   Set-Ngu "vi"; Set-Khung
@@ -693,6 +698,7 @@ if ($SelfTest) {
     Set-Ngu $n[0]; Set-Khung
     foreach ($s in 0..4) { $Cfg.giaoDien = $s; Read-Chinh; foreach ($t in "home", "list", "settings", "about", "undo", "skin", "consent", "tweak", "ram") { Show-Trang $t; if ($s -eq 0 -or $t -eq "home") { Ve "nn-$($n[0])-$($s + 1)-$t" } else { $W.Dispatcher.Invoke([action] {}, [Windows.Threading.DispatcherPriority]::ApplicationIdle) }; $c = Soi "$($n[0]) $s $t"; if ($s -eq 0 -and $t -eq "home") { Write-Host "$($n[0]): $($c.Count) cau" } } }
   }
+  if ($LoiVe.Count) { $LoiVe | Select-Object -Unique | ForEach-Object { Write-Host "LECH $_" }; throw "$($LoiVe.Count) loi bo cuc" }
   $W.Width = 1080; $W.Height = 740
   # Bấm thật: Cài đặt > Ngôn ngữ > chọn, rồi theo Windows, rồi mở lại từ tệp đã lưu
   function Bam([string]$n) { $e = El $n; if (-not $e) { throw "Khong thay nut $n" }; $e.RaiseEvent((New-Object Windows.RoutedEventArgs ([Windows.Controls.Primitives.ButtonBase]::ClickEvent))) }
