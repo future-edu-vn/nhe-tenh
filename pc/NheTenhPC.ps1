@@ -370,10 +370,10 @@ $MucMenu = @(@("home", "nav_home", "E80F"), @("list", "nav_clean", "E74D"), @("t
 $script:MenuCu = ""
 function Set-Mau {
   $k = Skin; $bc = New-Object Windows.Media.BrushConverter
-  foreach ($c in @{ MauNen = $k.nen; MauThe = $k.the; MauChu = $k.chu; MauPhu = $k.phu; MauChinh = $k.chinh; MauTrenChinh = $k.trenChinh; MauNhat = $k.nhat; MauVienO = $(if ($k.vien) { $k.phu } else { $k.the }) }.GetEnumerator()) { $W.Resources[$c.Key] = $bc.ConvertFromString($c.Value) }
+  foreach ($c in @{ MauNen = $k.nen; MauThe = $k.the; MauChu = $k.chu; MauPhu = $k.phu; MauChinh = $k.chinh; MauTrenChinh = $k.trenChinh; MauNhat = $k.nhat; MauVienO = $(if ($k.vien) { $k.phu } else { $k.the }) }.GetEnumerator()) { $W.Resources[$c.Key] = $bc.ConvertFromString($c.Value).psobject.BaseObject }   # WPF không nhận đối tượng bọc của PowerShell
   $bo = [math]::Min(14, $k.bo)
-  $W.Resources["BoNut"] = New-Object Windows.CornerRadius $bo
-  $W.Resources["BoVong"] = New-Object Windows.CornerRadius ($bo + 4)
+  $W.Resources["BoNut"] = ([Windows.CornerRadius]::new($bo)).psobject.BaseObject
+  $W.Resources["BoVong"] = ([Windows.CornerRadius]::new($bo + 4)).psobject.BaseObject
   $Nen.Background = $W.Resources["MauNen"]; $W.Background = $Nen.Background
   $W.FontFamily = New-Object Windows.Media.FontFamily $k.font
 }

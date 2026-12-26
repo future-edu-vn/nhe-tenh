@@ -7,6 +7,11 @@ key = lambda v: tuple(int(x) for x in v.split("."))
 run = lambda *a: subprocess.run(a, check=True)
 done = []
 
+# GitHub từ chối tạo bản phát hành (lỗi 403) nếu tệp quy trình trên main đã đổi trong lúc đang chạy
+run("git", "fetch", "-q", "--depth", "1", "origin", "main")
+if subprocess.run(["git", "diff", "--quiet", "HEAD", "FETCH_HEAD", "--", ".github/workflows"]).returncode:
+    sys.exit("main vừa có quy trình mới trong lúc phát hành. Hãy bấm Run workflow lại, chưa có gì bị phát hành.")
+
 for name, art in (("mobile", "ra/NheTenh.apk"), ("pc", "ra/NheTenhPC.zip")):
     ver = pathlib.Path(name, "VERSION").read_text().strip()
     if key(ver) <= key(info[name]["version"]):
