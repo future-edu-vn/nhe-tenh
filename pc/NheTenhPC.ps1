@@ -674,10 +674,15 @@ if ($SelfTest) {
       if ($e.ActualHeight -lt 39) { $script:LoiVe += "Nut $($e.Name) qua thap ($($e.ActualHeight)): $noi" }
     }
     foreach ($g in @($Khung.Child, $Menu.Child)) { if ($g) { foreach ($t in @(Chu-Ve $g)) {
-      # Windows tự báo phần chữ bị cắt mất
-      if ($t.Text -and $t.TextTrimming -eq "None") {
-        $cat = [Windows.Controls.Primitives.LayoutInformation]::GetLayoutClip($t)
-        if ($cat -and ($cat.Bounds.Width -lt $t.DesiredSize.Width - $t.Margin.Left - $t.Margin.Right - 1.5 -or $cat.Bounds.Height -lt $t.DesiredSize.Height - $t.Margin.Top - $t.Margin.Bottom - 1.5)) { $script:LoiVe += "Chu bi cat '$($t.Text)': $noi" }
+      # Dựng lại dòng chữ với đúng bề ngang đang có: thiếu chiều cao hoặc không đủ chỗ cho từ dài nhất là bị cắt
+      if ($t.Text -and $t.TextTrimming -eq "None" -and $t.IsVisible) {
+        $rong = $t.ActualWidth + 2
+        $tuDai = $t.Text -split '\s' | Sort-Object Length -Descending | Select-Object -First 1
+        foreach ($thu in @(@($t.Text, $rong), @($tuDai, [double]::PositiveInfinity))) {
+          $m = New-Object Windows.Controls.TextBlock; $m.Text = $thu[0]; $m.TextWrapping = $t.TextWrapping; $m.LineHeight = $t.LineHeight; $m.FontSize = $t.FontSize; $m.FontWeight = $t.FontWeight; $m.FontFamily = $t.FontFamily; $m.Language = $t.Language
+          $m.Measure((New-Object Windows.Size ([double]$thu[1]), ([double]::PositiveInfinity)))
+          if ($m.DesiredSize.Width -gt $rong + 1 -or $m.DesiredSize.Height -gt $t.ActualHeight + 2) { $script:LoiVe += "Chu bi cat '$($t.Text)' (can $([int]$m.DesiredSize.Width)x$([int]$m.DesiredSize.Height), co $([int]$t.ActualWidth)x$([int]$t.ActualHeight)): $noi"; break }
+        }
       }
     } } }
     $c = @(Chu $Khung.Child) + @(if ($Menu.Child) { Chu $Menu.Child })
