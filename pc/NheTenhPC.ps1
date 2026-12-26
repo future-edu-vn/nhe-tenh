@@ -185,6 +185,8 @@ function DanhSach-Xaml([string]$tieuDe, [string]$moTa, [string]$nut, [string]$ki
   # Nhãn "Cân nhắc" có biểu tượng, không chỉ dựa vào màu
   $huy = if ($kieu -eq "Gat") { "<Border Name=""huy"" DockPanel.Dock=""Right"" Background=""$($k.nhat)"" BorderBrush=""$($k.phu)"" BorderThickness=""$(if ($k.hc) { 1 } else { 0 })"" CornerRadius=""10"" Padding=""10,2"" Margin=""12,0,4,0"" VerticalAlignment=""Center""><StackPanel Orientation=""Horizontal""><TextBlock Text=""&#xE7BA;"" FontFamily=""Segoe MDL2 Assets"" FontSize=""$(Co 13)"" Foreground=""$($k.chu)"" VerticalAlignment=""Center"" Margin=""0,0,6,0""/><TextBlock Text=""{Binding DungLuong}"" FontSize=""$(Co 14)"" Foreground=""$($k.chu)""/></StackPanel></Border>" } else { "" }
   $anHuy = if ($huy) { "<DataTrigger Binding=""{Binding DungLuong}"" Value=""""><Setter TargetName=""huy"" Property=""Visibility"" Value=""Collapsed""/></DataTrigger>" } else { "" }
+  # Chữ to: dòng tổng kết nằm trên, nút nằm dưới, để không ép nhau
+  $viTri = if ($k.co -gt 1.2) { "Bottom" } else { "Right" }; $leDuoi = if ($k.co -gt 1.2) { 12 } else { 0 }
   $gon = if ($script:Trang -eq "start") { "TextTrimming=""CharacterEllipsis"" ToolTip=""{Binding MoTa}""" } else { "TextWrapping=""Wrap""" }
   "<Grid><Grid.RowDefinitions><RowDefinition Height=""Auto""/><RowDefinition/><RowDefinition Height=""Auto""/></Grid.RowDefinitions>
   <StackPanel>$(Dau $tieuDe $moTa)$duoiDau</StackPanel>
@@ -195,7 +197,7 @@ function DanhSach-Xaml([string]$tieuDe, [string]$moTa, [string]$nut, [string]$ki
       <DockPanel>$phai$huy<StackPanel VerticalAlignment=""Center""><TextBlock Text=""{Binding Ten}"" FontSize=""$(Co 16)"" FontWeight=""SemiBold"" Foreground=""$($k.chu)"" TextWrapping=""Wrap""/><TextBlock Name=""moTa"" Text=""{Binding MoTa}"" FontSize=""$(Co 14)"" Foreground=""$($k.phu)"" $gon/></StackPanel></DockPanel></CheckBox>
       <DataTemplate.Triggers><DataTrigger Binding=""{Binding MoTa}"" Value=""""><Setter TargetName=""moTa"" Property=""Visibility"" Value=""Collapsed""/></DataTrigger>$anHuy</DataTemplate.Triggers></DataTemplate></ListBox.ItemTemplate>
   </ListBox>
-  <DockPanel Grid.Row=""2"" Margin=""0,16,0,0""><StackPanel DockPanel.Dock=""Right"" Orientation=""Horizontal"">$nut</StackPanel><TextBlock Name=""tong"" FontSize=""$(Co 16)"" FontWeight=""Bold"" Foreground=""$($k.chu)"" VerticalAlignment=""Center"" TextWrapping=""Wrap"" Margin=""0,0,16,0"" AutomationProperties.LiveSetting=""Polite""/></DockPanel></Grid>"
+  <DockPanel Grid.Row=""2"" Margin=""0,16,0,0""><StackPanel DockPanel.Dock=""$viTri"" HorizontalAlignment=""Right"" Orientation=""Horizontal"">$nut</StackPanel><TextBlock Name=""tong"" FontSize=""$(Co 16)"" FontWeight=""Bold"" Foreground=""$($k.chu)"" VerticalAlignment=""Center"" TextWrapping=""Wrap"" Margin=""0,0,16,$leDuoi"" AutomationProperties.LiveSetting=""Polite""/></DockPanel></Grid>"
 }
 function List-Xaml {
   if (-not $Items.Count) { return "<StackPanel>" + (Dau (L "nav_clean") (L "scan_what")) + (The ((Txt (L "scan_note") 16) + (Nut "bQuet" (L "scan") "chinh" 56 18 "0,16,0,0"))) + "</StackPanel>" }
@@ -678,6 +680,7 @@ if ($SelfTest) {
       if ($t.Text -and $t.TextTrimming -eq "None" -and $t.IsVisible) {
         $rong = $t.ActualWidth + 2
         $tuDai = $t.Text -split '\s' | Sort-Object Length -Descending | Select-Object -First 1
+        if ($tuDai -match "[\u3000-\u9FFF\uAC00-\uD7AF]") { $tuDai = "" }   # chữ Hán, Nhật, Hàn ngắt dòng ở bất kỳ chỗ nào
         foreach ($thu in @(@($t.Text, $rong), @($tuDai, [double]::PositiveInfinity))) {
           $m = New-Object Windows.Controls.TextBlock; $m.Text = $thu[0]; $m.TextWrapping = $t.TextWrapping; $m.LineHeight = $t.LineHeight; $m.FontSize = $t.FontSize; $m.FontWeight = $t.FontWeight; $m.FontFamily = $t.FontFamily; $m.Language = $t.Language
           $m.Measure((New-Object Windows.Size ([double]$thu[1]), ([double]::PositiveInfinity)))
