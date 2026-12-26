@@ -8,10 +8,10 @@
     "notes": "Có 13 ngôn ngữ. Trang xem app tốn RAM kèm biểu tượng. Cửa sổ báo tiến trình khi app đang xử lý. Câu chữ gọn hơn."
   },
   "pc": {
-    "version": "1.2.0",
-    "url": "https://github.com/future-edu-vn/nhe-tenh/releases/download/pc-v1.2.0/NheTenhPC.zip",
-    "sha256": "ca83ba14380df93be3170c4e2b86fbdde5e3b3a2fae8083e95ae136389c0a1ae",
-    "notes": "Có 13 ngôn ngữ. Câu chữ gọn hơn.",
-    "sig": "ESfiYdoVYje3Ds4fZIKZDPaKTKW1oPHUoQSgI7RuoxCNBTfWZojy4S+ERJXudWhVCawGgz1p1G0DQ0bEgPlOqJZ2T7283B8+jZSdI3II0T7Lic09jOma4RxrFtuCacIlqAE1tV00nmP2Vv9XxPUzgQWPTyIqlgalBrZjiwd9mFFJmQLru8Dg0Nqi4VIhb0D0ycmgGARv5AqGhJK66XaDPtfSUyjxarq3hlwGdHRCwDWke67DR9P7B+FVYb73LOSHams09wQv86F6aEnIqZHuJ/Uf113eoRMAkopWBrIYvbD6AcsIWVVSQq+VjAvzwbSEqV0EZums8EB2TNJiGnx6JkRd9JkEd2R0Jd7jsN5VVJ459ODGHFZe8Elb738WB5K/86NpeWQ/lPgFQ/KdPKNDQfrV6v3Oo5Ll9lhWUPdjlWSiOIRLdZz3fYs8pqWAOpXhVk1QicViclebTJW0t5E0acxY7S/4w5PQxsGfOsLh/hCy07xYrsC0y68wHS0HH5yvrquC+m2/XMz8DkXdSbFjSYa+6lV7QqQBD0/UM3baw4HUUeqOpGXl52rwyMMHiv+ruAKHb8KQk5pZ0ULHTd1XiQOvOTjR8HlVD05tvHlb2t6BoK69rbwM+kf8laPx2jm+ZQpuyFS7NH3W9F11cg3JdE3QWqxBoHLdhQjs+QWTnHg="
+    "version": "2.1.0",
+    "url": "https://github.com/future-edu-vn/nhe-tenh/releases/download/pc-v2.1.0/NheTenhPC.zip",
+    "sha256": "2dc56e1a9ded556ab9912f1f5e59493ed32a3f723fb68e5f1951ec350b418b27",
+    "notes": "Giao diện mới với menu bên trái. Thêm 35 thiết lập tăng tốc và riêng tư, xem app tốn RAM, quản lý khởi động cùng Windows, điểm khôi phục.",
+    "sig": "iIb8y+kyF21EejmuPe+jFpJXwwYbMYJrynCsN8O7AtJOZOzL++1IhqwbDs8f0f90jBDbRFpPRU60e6aQT0T/KjcOlldDsMj1wWWlIz/tssA1Ynp0kyKED+nE1hYQxc7oI6zP+2gXXWEuSHcrH/9FREKpHdQg5HndeJVXmP4Dj9uIvqMy7oWah+bYcX9Bj8ca1Jrze8Jajkz3NPYIxjmJWNHYn7gEwyA16ANkJKdMJxL/UxZh5YqXMxKCaWEtFjUm6SdoapEa7HciLhcGJUszlqpykmAER3AQQnvmIhsG+B6q5Ez7kUBZzUwAjtAWV6duwNBfyzcoAf7D5ZMdim+xoZP7F/b13Nws8qozoMqccjRN9rBiUGmxOLwsQv4F4aSs0nzDhQ92WjZHw1DsObr7qcRsxHDeVVfOuGtT0sMHnq0AdnqDUALIUpHbR9DAFMCocyrM1a/71f+YaA6Xec0B+PhC7FavdSX9fYtcqmn4ckTokE9irewZFZRrAcPAJrv8fUv08X+a6Ri5Bvs9+i0Iitgh2oeUVnJf2BoUgt+4yL70L3GBK932DA1Xoh1SmitBAmWCdWRaQS5WGUY5gyFjnUh0lzOKlXpqGecIYlirkHL+peJMBRz1NkkYLJ/bM3VcrOW4Z7X2BPAHz5d757jR4gDmr/Eq+WUCfWhvC0iqp+k="
   }
 }
