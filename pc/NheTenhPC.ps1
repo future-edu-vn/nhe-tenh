@@ -661,6 +661,10 @@ if ($SelfTest) {
     if ($o -is [Windows.Controls.Button]) { $o }
     if ($o -is [Windows.DependencyObject]) { foreach ($c in [Windows.LogicalTreeHelper]::GetChildren($o)) { Nut-Trong $c } }
   }
+  function Chu-Ve($o) {
+    if ($o -is [Windows.Controls.TextBlock]) { return $o }
+    for ($q = 0; $q -lt [Windows.Media.VisualTreeHelper]::GetChildrenCount($o); $q++) { Chu-Ve ([Windows.Media.VisualTreeHelper]::GetChild($o, $q)) }
+  }
   $script:LoiVe = @()   # gom hết rồi báo một lần
   function Soi([string]$noi) {
     foreach ($e in @(Nut-Trong $Khung.Child)) {
@@ -668,17 +672,14 @@ if ($SelfTest) {
       $x = $e.TranslatePoint((New-Object Windows.Point 0, 0), $Khung).X; if ($W.FlowDirection -eq "RightToLeft") { $x = [math]::Abs($x) }
       if ($x -lt -1 -or $x + $e.ActualWidth -gt $Khung.ActualWidth + 1) { $script:LoiVe += "Nut $($e.Name) tran khung: $noi" }
       if ($e.ActualHeight -lt 39) { $script:LoiVe += "Nut $($e.Name) qua thap ($($e.ActualHeight)): $noi" }
-      if ($e.Content -is [string]) {
-        # Chữ được xuống dòng, nhưng phải đủ chỗ cho cả các dòng và từ dài nhất
-        $rong = $e.ActualWidth - $e.Padding.Left - $e.Padding.Right - 4
-        $tuDai = $e.Content -split '\s' | Sort-Object Length -Descending | Select-Object -First 1
-        foreach ($thu in @(@($e.Content, $rong), @($tuDai, [double]::PositiveInfinity))) {
-          $m = New-Object Windows.Controls.TextBlock; $m.Text = $thu[0]; $m.TextWrapping = "Wrap"; $m.FontSize = $e.FontSize; $m.FontWeight = $e.FontWeight; $m.FontFamily = $e.FontFamily
-          $m.Measure((New-Object Windows.Size ([math]::Max([double]1, [double]$thu[1])), ([double]::PositiveInfinity)))
-          if ($m.DesiredSize.Width -gt $rong + 1 -or $m.DesiredSize.Height -gt $e.ActualHeight - $e.Padding.Top - $e.Padding.Bottom - 3) { $script:LoiVe += "Nut $($e.Name) cat chu '$($e.Content)' (rong $([int]$rong), cao $([int]$e.ActualHeight)): $noi"; break }
-        }
-      }
     }
+    foreach ($g in @($Khung.Child, $Menu.Child)) { if ($g) { foreach ($t in @(Chu-Ve $g)) {
+      # Windows tự báo phần chữ bị cắt mất
+      if ($t.Text -and $t.TextTrimming -eq "None") {
+        $cat = [Windows.Controls.Primitives.LayoutInformation]::GetLayoutClip($t)
+        if ($cat -and ($cat.Bounds.Width -lt $t.DesiredSize.Width - $t.Margin.Left - $t.Margin.Right - 1.5 -or $cat.Bounds.Height -lt $t.DesiredSize.Height - $t.Margin.Top - $t.Margin.Bottom - 1.5)) { $script:LoiVe += "Chu bi cat '$($t.Text)': $noi" }
+      }
+    } } }
     $c = @(Chu $Khung.Child) + @(if ($Menu.Child) { Chu $Menu.Child })
     foreach ($x in $c) { if ($x -match '\{\d\}' -or $x -cmatch '^[a-z]+_[a-z_]+$') { $script:LoiVe += "Chu chua dich o ${noi}: $x" } }
     $c
