@@ -184,6 +184,7 @@ function DanhSach-Xaml([string]$tieuDe, [string]$moTa, [string]$nut, [string]$ki
   $phai = if ($kieu -eq "Tich") { "<TextBlock DockPanel.Dock=""Right"" Text=""{Binding DungLuong}"" FontSize=""$(Co 16)"" FontWeight=""Bold"" Foreground=""$($k.chu)"" VerticalAlignment=""Center"" Margin=""16,0,0,0""/>" } else { "" }
   # Nhãn "Cân nhắc" có biểu tượng, không chỉ dựa vào màu
   $huy = if ($kieu -eq "Gat") { "<Border Name=""huy"" DockPanel.Dock=""Right"" Background=""$($k.nhat)"" BorderBrush=""$($k.phu)"" BorderThickness=""$(if ($k.hc) { 1 } else { 0 })"" CornerRadius=""10"" Padding=""10,2"" Margin=""12,0,4,0"" VerticalAlignment=""Center""><StackPanel Orientation=""Horizontal""><TextBlock Text=""&#xE7BA;"" FontFamily=""Segoe MDL2 Assets"" FontSize=""$(Co 13)"" Foreground=""$($k.chu)"" VerticalAlignment=""Center"" Margin=""0,0,6,0""/><TextBlock Text=""{Binding DungLuong}"" FontSize=""$(Co 14)"" Foreground=""$($k.chu)""/></StackPanel></Border>" } else { "" }
+  $anHuy = if ($huy) { "<DataTrigger Binding=""{Binding DungLuong}"" Value=""""><Setter TargetName=""huy"" Property=""Visibility"" Value=""Collapsed""/></DataTrigger>" } else { "" }
   $gon = if ($script:Trang -eq "start") { "TextTrimming=""CharacterEllipsis"" ToolTip=""{Binding MoTa}""" } else { "TextWrapping=""Wrap""" }
   "<Grid><Grid.RowDefinitions><RowDefinition Height=""Auto""/><RowDefinition/><RowDefinition Height=""Auto""/></Grid.RowDefinitions>
   <StackPanel>$(Dau $tieuDe $moTa)$duoiDau</StackPanel>
@@ -192,7 +193,7 @@ function DanhSach-Xaml([string]$tieuDe, [string]$moTa, [string]$nut, [string]$ki
     <ListBox.ItemContainerStyle><Style TargetType=""ListBoxItem""><Setter Property=""Focusable"" Value=""False""/><Setter Property=""Template""><Setter.Value><ControlTemplate TargetType=""ListBoxItem""><ContentPresenter/></ControlTemplate></Setter.Value></Setter></Style></ListBox.ItemContainerStyle>
     <ListBox.ItemTemplate><DataTemplate><CheckBox Style=""{DynamicResource $kieu}"" IsChecked=""{Binding Chon, Mode=TwoWay}"" Margin=""0,4,12,4"" AutomationProperties.Name=""{Binding Ten}"" AutomationProperties.HelpText=""{Binding MoTa}"">
       <DockPanel>$phai$huy<StackPanel VerticalAlignment=""Center""><TextBlock Text=""{Binding Ten}"" FontSize=""$(Co 16)"" FontWeight=""SemiBold"" Foreground=""$($k.chu)"" TextWrapping=""Wrap""/><TextBlock Name=""moTa"" Text=""{Binding MoTa}"" FontSize=""$(Co 14)"" Foreground=""$($k.phu)"" $gon/></StackPanel></DockPanel></CheckBox>
-      <DataTemplate.Triggers><DataTrigger Binding=""{Binding MoTa}"" Value=""""><Setter TargetName=""moTa"" Property=""Visibility"" Value=""Collapsed""/></DataTrigger>$(if ($huy) { "<DataTrigger Binding=""{Binding DungLuong}"" Value=""""><Setter TargetName=""huy"" Property=""Visibility"" Value=""Collapsed""/></DataTrigger>" })</DataTemplate.Triggers></DataTemplate></ListBox.ItemTemplate>
+      <DataTemplate.Triggers><DataTrigger Binding=""{Binding MoTa}"" Value=""""><Setter TargetName=""moTa"" Property=""Visibility"" Value=""Collapsed""/></DataTrigger>$anHuy</DataTemplate.Triggers></DataTemplate></ListBox.ItemTemplate>
   </ListBox>
   <DockPanel Grid.Row=""2"" Margin=""0,16,0,0""><StackPanel DockPanel.Dock=""Right"" Orientation=""Horizontal"">$nut</StackPanel><TextBlock Name=""tong"" FontSize=""$(Co 16)"" FontWeight=""Bold"" Foreground=""$($k.chu)"" VerticalAlignment=""Center"" TextWrapping=""Wrap"" Margin=""0,0,16,0"" AutomationProperties.LiveSetting=""Polite""/></DockPanel></Grid>"
 }
@@ -218,7 +219,8 @@ function Ram-Xaml {
   $b = ""; $i = 0
   foreach ($a in @($r.app)) {
     # Cột nút luôn giữ chỗ để số liệu thẳng hàng
-    $nut = "<Border DockPanel.Dock=""Right"" Width=""$(Co 132)"" Margin=""16,0,0,0"" VerticalAlignment=""Center"">$(if ($a.dong) { Nut "bDong$i" (L "close") -cao 40 -size 14 -le "0" -them "AutomationProperties.Name=""$(X ((L "close") + " " + $a.ten))"" Padding=""8,6""" })</Border>"
+    $dong = if ($a.dong) { Nut "bDong$i" (L "close") -cao 40 -size 14 -le "0" -them "AutomationProperties.Name=""$(X ((L "close") + " " + $a.ten))"" Padding=""8,6""" } else { "" }
+    $nut = "<Border DockPanel.Dock=""Right"" Width=""$(Co 132)"" Margin=""16,0,0,0"" VerticalAlignment=""Center"">$dong</Border>"
     $b += "<DockPanel Margin=""0,8""><Image Name=""ic$i"" Width=""36"" Height=""36"" Margin=""0,0,16,0""/>$nut<TextBlock DockPanel.Dock=""Right"" Text=""$("{0:N0} MB" -f $a.mb)"" MinWidth=""$(Co 84)"" TextAlignment=""Right"" FontSize=""$(Co 16)"" FontWeight=""Bold"" Foreground=""$($k.chu)"" VerticalAlignment=""Center"" Margin=""16,0,0,0""/><StackPanel VerticalAlignment=""Center"">$(Txt $a.ten 16)<ProgressBar Value=""$([int](100 * $a.mb / $max))"" Height=""6"" Margin=""0,4,0,0"" Foreground=""$($k.chinh)"" Background=""$($k.nhat)"" BorderThickness=""0"" Focusable=""False""/></StackPanel></DockPanel>"
     $i++
   }
