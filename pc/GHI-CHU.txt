@@ -1,1 +1,1 @@
-Giao diện mới: menu bên trái, nút gạt bật tắt, lọc theo nhóm, dễ đọc và dùng được bằng bàn phím.
+Giao diện mới với menu bên trái. Thêm 35 thiết lập tăng tốc và riêng tư, xem app tốn RAM, quản lý khởi động cùng Windows, điểm khôi phục.
