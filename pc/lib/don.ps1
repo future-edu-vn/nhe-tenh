@@ -74,6 +74,29 @@ foreach ($r in $ord) {
       if ($DryRun) { Write-Host "  [xem truoc] se xoa thumbcache_*.db"; break }
       Get-ChildItem -LiteralPath $tgt -Filter "thumbcache_*.db" -Force | Remove-Item -Force -ErrorAction SilentlyContinue; Rec $id $loai $muc "da xoa"
     }
+    "THUNG_RAC" {
+      if ($DryRun) { Write-Host "  [xem truoc] se don Thung rac o C"; break }
+      Clear-RecycleBin -DriveLetter C -Force -ErrorAction SilentlyContinue; Rec $id $loai $muc "da xoa"
+    }
+    "WINDOWS_CU" {
+      if ($DryRun) { Write-Host "  [xem truoc] se xoa C:\Windows.old bang Disk Cleanup"; break }
+      # Dùng chính công cụ của Windows, không tự giành quyền thư mục hệ thống
+      $vc = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches\Previous Installations"
+      if (Test-Path $vc) {
+        Set-ItemProperty $vc -Name StateFlags0088 -Value 2 -Type DWord
+        $p = Start-Process cleanmgr.exe -ArgumentList "/sagerun:88" -PassThru
+        if (-not $p.WaitForExit(1800000)) { Stop-Process -Id $p.Id -Force }
+        Remove-ItemProperty $vc -Name StateFlags0088
+      }
+      if (Test-Path "C:\Windows.old") { Rec $id $loai $muc "CHUA XOA DUOC"; $failed++ } else { Rec $id $loai $muc "da xoa" }
+    }
+    "DON_THANH_PHAN" {
+      if ($DryRun) { Write-Host "  [xem truoc] se chay DISM StartComponentCleanup"; break }
+      $p = Start-Process dism.exe -ArgumentList "/Online /Cleanup-Image /StartComponentCleanup /Quiet /NoRestart" -PassThru -WindowStyle Hidden
+      [void]$p.Handle   # giữ để đọc được mã thoát
+      $p.WaitForExit()  # không ngắt giữa chừng
+      if ($p.ExitCode -in 0, 3010) { Rec $id $loai $muc "da don" } else { Rec $id $loai $muc "CHUA DON DUOC ($($p.ExitCode))"; $failed++ }
+    }
     "GO_UNG_DUNG" {
       $ap = Get-Apps $false | Where-Object { $_.Name -eq $tgt } | Select-Object -First 1
       if ($ap -and (IsProtectedApp $ap.Name $ap.Publisher)) { Write-Host "  TU CHOI (ung dung thuoc nhom duoc bao ve)" -ForegroundColor Red; Rec $id $loai $muc "TU CHOI"; $failed++; break }

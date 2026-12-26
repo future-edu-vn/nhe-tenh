@@ -60,7 +60,7 @@ jobs:
         run: |
           powershell -NoProfile -STA -ExecutionPolicy Bypass -File pc\NheTenhPC.ps1 -SelfTest -OutDir "$PWD\anh"
           if ($LASTEXITCODE -ne 0) { exit 1 }
-          if (@(Get-ChildItem anh -Filter pc-*.png).Count -ne 45) { Write-Error "Thieu anh"; exit 1 }
+          if (@(Get-ChildItem anh -Filter pc-*.png).Count -ne 65) { Write-Error "Thieu anh"; exit 1 }
       - name: Thử chữ ký, cài đặt và gỡ cài đặt
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\thu-pc.ps1
       - name: Quét thử và xem trước (không xóa gì)
@@ -75,6 +75,8 @@ jobs:
           $ds | Group-Object Loai | ForEach-Object { "$($_.Name): $($_.Count)" }
           powershell -NoProfile -ExecutionPolicy Bypass -File pc\lib\don.ps1 -DryRun -File $csv.FullName
           if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Bật rồi trả lại từng mục tăng tốc, đối chiếu registry
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\thu-chinh.ps1
       - name: Đóng gói
         run: |
           Remove-Item pc\ketqua, pc\log, pc\sao-luu, pc\du-lieu -Recurse -Force -ErrorAction SilentlyContinue

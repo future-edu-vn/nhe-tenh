@@ -27,6 +27,7 @@ Say ("O cung: $($phys.FriendlyName) $($phys.MediaType) $($phys.HealthStatus)")
 Step ("2/6 " + (L "q2"))
 $safe = @(
   @($env:TEMP, (L "f_tmp")), @("C:\Windows\Temp", (L "f_wtmp")), @("C:\Windows\Logs", (L "f_log")),
+  @("$env:LOCALAPPDATA\D3DSCache", (L "f_shader")), @("$env:LOCALAPPDATA\NVIDIA\DXCache", (L "f_shader")), @("$env:LOCALAPPDATA\AMD\DxCache", (L "f_shader")),
   @("C:\Windows\LiveKernelReports", (L "f_dump")), @("C:\Windows\Minidump", (L "f_dump")),
   @("C:\ProgramData\Microsoft\Windows\WER", (L "f_wer")), @("$env:LOCALAPPDATA\Microsoft\Windows\WER", (L "f_wer")),
   @("$env:LOCALAPPDATA\CrashDumps", (L "f_adump")),
@@ -59,12 +60,18 @@ foreach ($d in (Get-ChildItem "$env:LOCALAPPDATA" -Directory -Force | Where-Obje
     [void]$review.Add(@($d.FullName, (L "f_inst" $d.Name), (L "d_inst")))
   }
 }
+$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+$rac = DirSize "C:\`$Recycle.Bin\$sid"
+if ($rac -ge 1MB) { Row "" "THUNG_RAC" "CAN XEM" (L "f_bin") (MB $rac) (L "d_bin") "C:" "" }
+if (Test-Path "C:\Windows.old") { Row "" "WINDOWS_CU" "CAN XEM" (L "f_old") (MB (DirSize "C:\Windows.old")) (L "d_old") "cleanmgr" "" }
 foreach ($r in $review) {
   $sz = DirSize $r[0]
   if ($sz -ge 20MB) { Row "" "XOA_THU_MUC" "CAN XEM" $r[1] (MB $sz) $r[2] $r[0] "" }
 }
 
 Step ("4/6 " + (L "q4"))
+# Ứng dụng Windows cài sẵn mà nhiều người không dùng. Cài lại được từ Store. Không có mục nào thuộc phần lõi.
+$sanCo = "Clipchamp.Clipchamp", "Microsoft.549981C3F5F10", "Microsoft.BingNews", "Microsoft.BingSearch", "Microsoft.BingWeather", "Microsoft.Copilot", "Microsoft.GetHelp", "Microsoft.Getstarted", "Microsoft.Microsoft3DViewer", "Microsoft.MicrosoftOfficeHub", "Microsoft.MicrosoftSolitaireCollection", "Microsoft.MixedReality.Portal", "Microsoft.People", "Microsoft.PowerAutomateDesktop", "Microsoft.SkypeApp", "Microsoft.Todos", "Microsoft.WindowsFeedbackHub", "Microsoft.WindowsMaps", "Microsoft.YourPhone", "Microsoft.ZuneVideo", "Microsoft.Windows.DevHome", "MicrosoftCorporationII.MicrosoftFamily", "MicrosoftTeams"
 $ua = @(Get-UserAssist)
 $sus = '(?i)bright ?(vpn|data)|supportassist|techhub|toolbar|driver ?booster|ccleaner|conduit|opera ?gx|pc ?accelerat|speedup|registry ?clean'
 $apps = Get-Apps $true | Sort-Object SizeMB -Descending
@@ -80,6 +87,12 @@ foreach ($a in $apps) {
 foreach ($p in (Get-AppxPackage -AllUsers | Where-Object { -not $_.IsFramework -and $_.SignatureKind -ne "System" -and $_.Publisher -notmatch 'Microsoft' -and $_.Name -notmatch '(?i)Microsoft|Windows|NVIDIA|Intel|Realtek|AppUp|Store|Defender' })) {
   $sz = DirSize $p.InstallLocation
   Row "" "GO_APPX" "UNG DUNG (Store)" $p.Name (MB $sz) (L "a_store" $p.Version) $p.Name ""
+}
+
+foreach ($p in (Get-AppxPackage | Where-Object { $sanCo -contains $_.Name -and -not $_.NonRemovable })) {
+  $tenApp = [string](Get-AppxPackageManifest $p).Package.Properties.DisplayName
+  if (-not $tenApp -or $tenApp -like "ms-resource:*") { $tenApp = ($p.Name -replace '^Microsoft(CorporationII)?\.', '') }
+  Row "" "GO_APPX" "UNG DUNG CO SAN" $tenApp (MB (DirSize $p.InstallLocation)) (L "d_store") $p.Name ""
 }
 
 Step ("5/6 " + (L "q5"))
@@ -117,6 +130,7 @@ foreach ($t in (Get-ScheduledTask | Where-Object { $_.TaskPath -notlike "\Micros
 Step ("6/6 " + (L "q6"))
 $hib = Get-Item "C:\hiberfil.sys" -Force
 if ($hib) { Row "" "TAT_HIBERNATE" "HE THONG" (L "h_name") (MB $hib.Length) (L "h_d") "powercfg -h off" "" }
+Row "" "DON_THANH_PHAN" "HE THONG" (L "f_comp") "" (L "d_comp") "dism" ""
 Row "" "TAT_EDGE_NEN" "HE THONG" (L "e_name") "" (L "e_d") "Edge policy" ""
 
 # Bao cao
