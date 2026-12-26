@@ -1,1 +1,1 @@
-Thêm mục Công cụ: tăng tốc và riêng tư, xem app tốn RAM, quản lý khởi động cùng Windows, tạo điểm khôi phục.
+Giao diện mới: menu bên trái, nút gạt bật tắt, lọc theo nhóm, dễ đọc và dùng được bằng bàn phím.
